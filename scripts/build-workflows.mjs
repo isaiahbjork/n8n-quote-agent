@@ -459,13 +459,14 @@ return { json: { to: d.row.email, subject, html: d.note ? html.replace('</p><p>'
     'POST /quote-request': [0, 0, -0.5], 'POST /inbound-email': [0, 0, 0.5], Enquiry: [1, 0], 'Last quote': [2, 0], 'Quote number': [3, 0], '202: thanks': [4, 0], 'First read': [5, 0], 'Read the enquiry': [6, 0], 'Anything to ask?': [7, 0],
     'Clarifying question': [0, 1], 'Ask the customer': [1, 1], 'Second read': [2, 1], 'Read it again': [3, 1],
     'Price book': [0, 2], 'Price it': [1, 2], 'Save the draft': [2, 2], 'Owner review': [3, 2], 'Ask the owner': [4, 2], 'Owner decided': [5, 2],
-    'Apply the changes': [6, 2, -1.3], 'Save version': [7, 2, -1.3],
+    'Apply the changes': [6, 1], 'Save version': [7, 1],
     'Quote document': [6, 2], 'Render the quote PDF': [7, 2], 'Quote email': [8, 2], 'Email the customer': [9, 2], 'Mark sent': [10, 2],
     'Mark declined': [6, 2, 1],
   };
   const bands = [
     [0, 0, 7, '## 1 · Take the enquiry and read it\nA website form or an inbound email (Postmark\'s inbound-parse shape). It gets the next quote number, the customer gets an immediate "thanks", and the "Read an enquiry" workflow asks Claude what was asked for.'],
     [1, 0, 3, '## 2 · Ask one question, if one decides the price\nOne email with one question (for example gas or electric, 40 or 50 gallons). The customer answers in a one-field form; this same execution resumes and Claude reads the enquiry again with the answer.'],
+    [1, 6, 7, '## Revise\nThe owner\'s changes, priced again as the next version, with what changed.'],
     [2, 0, 10, '## 3 · Price in code, the owner decides\n`src/price.js` prices the items from the price book: tax on parts, the evening rate, quantity breaks, the service call (waived over $500), permits and the trip charge. The owner gets the quote with anything odd flagged, and sends, revises (version 2 shows what changed) or declines. Only then does the customer get the PDF, with signed accept and question links.'],
   ];
   return workflow('Quote · read, ask, price, approve, send', layout(n, at, bands), links);
