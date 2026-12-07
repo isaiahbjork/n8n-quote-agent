@@ -1,0 +1,24 @@
+{
+  "name": "n8n-quote-agent",
+  "version": "1.0.0",
+  "description": "n8n workflows where Claude reads a plumbing enquiry and asks what is missing, code prices it from the price book, and the owner approves before the PDF goes out.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build-workflows.mjs",
+    "up": "./scripts/up.sh",
+    "down": "./scripts/down.sh",
+    "provision": "node scripts/provision.mjs",
+    "week": "node scripts/provision.mjs --fresh && node scripts/play-week.mjs && node scripts/run-evals.mjs && node scripts/export-executions.mjs",
+    "evals": "node scripts/run-evals.mjs",
+    "export": "node scripts/export-executions.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.60.0"
+  }
+}

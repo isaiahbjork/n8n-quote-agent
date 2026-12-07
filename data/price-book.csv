@@ -1,0 +1,60 @@
+item_id,name,category,unit,price,taxable,qty_break,break_pct,choose_by
+FEE-CALL,Service call (office hours),fee,visit,89.00,no,,,
+FEE-AFTERHOURS,Service call (evenings and weekends),fee,visit,150.00,no,,,
+FEE-TRIP,Trip charge outside the service area,fee,visit,35.00,no,,,
+FEE-PERMIT-WH,Water heater permit (City of Columbus),fee,permit,65.00,no,,,
+FEE-HAUL,Haul-away of the old tank or fixture,fee,item,45.00,no,,,
+DRN-KITCHEN,Kitchen sink drain cleared,service,drain,149.00,no,2,25,
+DRN-BATH,Bathroom sink drain cleared,service,drain,129.00,no,2,25,
+DRN-TUB,Tub or shower drain cleared,service,drain,139.00,no,2,25,
+DRN-FLOOR,Floor drain cleared,service,drain,169.00,no,,,
+DRN-LAUNDRY,Laundry standpipe cleared,service,drain,149.00,no,,,
+DRN-MAIN,Main sewer line cleared from the cleanout (up to 100 ft),service,job,289.00,no,,,whether there is an outside or basement cleanout
+DRN-MAIN-PULL,Main sewer line cleared by pulling a toilet (no cleanout),service,job,389.00,no,,,whether there is an outside or basement cleanout
+DRN-JET,Hydro-jetting the main line,service,job,549.00,no,,,
+DRN-CAMERA,Camera inspection with video,service,job,199.00,no,,,
+DRN-ROOTS,Root cutting and camera run,service,job,429.00,no,,,
+DRN-CLEANOUT,New outside cleanout installed,visit,job,0.00,no,,,needs a site visit to price
+WH-DIAG,Water heater diagnosis and repair (thermocouple or igniter),service,job,189.00,no,,,gas or electric
+WH-ELEMENT,Electric water heater element replaced,service,job,219.00,no,,,gas or electric
+WH-FLUSH,Water heater flush and anode check,service,job,129.00,no,,,
+WH-LABOR,Tank water heater replacement labor,service,job,690.00,no,,,
+WH-GAS-40,40-gallon gas water heater,part,each,975.00,yes,,,fuel (gas or electric) and size (40 or 50 gallon)
+WH-GAS-50,50-gallon gas water heater,part,each,1095.00,yes,,,fuel (gas or electric) and size (40 or 50 gallon)
+WH-ELEC-40,40-gallon electric water heater,part,each,795.00,yes,,,fuel (gas or electric) and size (40 or 50 gallon)
+WH-ELEC-50,50-gallon electric water heater,part,each,895.00,yes,,,fuel (gas or electric) and size (40 or 50 gallon)
+WH-EXPANSION,Thermal expansion tank installed,service,each,189.00,no,,,
+WH-TANKLESS,Tankless water heater,visit,each,0.00,no,,,needs a site visit to size the gas line and venting
+FIX-TOILET-REBUILD,Toilet tank rebuild (flapper and fill valve),service,toilet,135.00,no,3,10,
+FIX-TOILET-RESET,Toilet pulled and reset on a new wax ring,service,toilet,179.00,no,3,10,
+FIX-TOILET-LABOR,Toilet install labor (old one hauled away),service,toilet,219.00,no,,,who supplies the toilet
+FIX-TOILET-STD,Standard-height toilet,part,each,289.00,yes,,,standard or comfort height
+FIX-TOILET-COMFORT,Comfort-height toilet,part,each,339.00,yes,,,standard or comfort height
+FIX-FAUCET-K-LABOR,Kitchen faucet install labor,service,faucet,169.00,no,,,who supplies the faucet
+FIX-FAUCET-B-LABOR,Bathroom faucet install labor,service,faucet,149.00,no,3,10,who supplies the faucet
+FIX-FAUCET-K,Kitchen pull-down faucet,part,each,219.00,yes,,,
+FIX-FAUCET-B,Bathroom faucet,part,each,139.00,yes,,,
+FIX-DISPOSAL-LABOR,Garbage disposal install labor,service,each,169.00,no,,,
+FIX-DISPOSAL-12,1/2 hp garbage disposal,part,each,159.00,yes,,,1/2 or 3/4 hp
+FIX-DISPOSAL-34,3/4 hp garbage disposal,part,each,239.00,yes,,,1/2 or 3/4 hp
+FIX-SHUTOFF,Fixture shut-off valve replaced,service,valve,119.00,no,3,15,
+FIX-SUPPLY,Supply line replaced,service,line,59.00,no,3,15,
+FIX-HOSEBIB,Outdoor faucet (hose bib) replaced with a frost-free one,service,each,289.00,no,,,
+FIX-SHOWER-VALVE,Shower valve cartridge replaced,service,each,229.00,no,,,
+FIX-DISHWASHER,Dishwasher hookup (customer-supplied dishwasher),service,each,199.00,no,,,
+FIX-ICEMAKER,Refrigerator ice-maker line run,service,each,169.00,no,,,
+SUMP-LABOR,Sump pump replacement labor,service,each,299.00,no,,,
+SUMP-13,1/3 hp sump pump,part,each,249.00,yes,,,1/3 or 1/2 hp
+SUMP-12,1/2 hp sump pump,part,each,329.00,yes,,,1/3 or 1/2 hp
+SUMP-BACKUP,Battery backup sump system,part,each,595.00,yes,,,
+SUMP-BACKUP-LABOR,Battery backup install labor,service,each,300.00,no,,,
+SUMP-CHECK,Sump check valve replaced,service,each,89.00,no,,,
+LEAK-LOCATE,Leak located with acoustic and thermal tools,service,job,249.00,no,,,
+PIPE-ACCESS,Pipe leak repaired where it can be reached (up to 2 ft),service,repair,229.00,no,,,whether the leak is exposed or behind a wall or ceiling
+PIPE-WALL,Pipe leak repaired behind drywall (opening left for the drywaller),service,repair,389.00,no,,,whether the leak is exposed or behind a wall or ceiling
+PIPE-THAW,Frozen pipe thawed,service,job,249.00,no,,,
+PIPE-REPIPE,Whole-house repipe,visit,job,0.00,no,,,needs a site visit to price
+VALVE-MAIN,Main water shut-off valve replaced,service,each,389.00,no,,,
+VALVE-PRV,Pressure-reducing valve replaced,service,each,449.00,no,,,
+GAS-LINE,Gas line work,visit,job,0.00,no,,,needs a site visit and a permit
+SEWER-REPAIR,Sewer line excavation or lining,visit,job,0.00,no,,,needs a camera inspection first
