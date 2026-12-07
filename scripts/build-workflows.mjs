@@ -365,7 +365,7 @@ const clar = again ? $('Second read').first().json.clarification : null;
 return [{ json: {
   quote_no: e.quote_no, version: 1, status: 'awaiting_owner', received_on: e.received_on, clock: e.clock, source: e.source, customer: e.name, email: e.email, phone: e.phone,
   address: e.address, zip: e.zip, preferred_time: e.preferred_time, message: e.message, summary: r.summary, question: clar?.question ?? '', answer: clar?.answer ?? '',
-  reading_json: JSON.stringify(r), items_json: JSON.stringify(r.items), priced_json: JSON.stringify(priced), diff_json: '', total_cents: priced.total_cents,
+  reading_json: JSON.stringify(r), items_json: JSON.stringify(r.items), adjustments: '{}', priced_json: JSON.stringify(priced), diff_json: '', total_cents: priced.total_cents,
   needs_person: priced.needs_person.length || r.unmatched.length || r.instructions_to_ignore.length || (again && r.missing.length) ? 'yes' : 'no',
   flags: JSON.stringify({ unmatched: r.unmatched, instructions_to_ignore: r.instructions_to_ignore, missing: again ? r.missing : [] }),
   owner_note: '', issued: e.received_on, valid_until: addDays(e.received_on, 30), sent_on: '', responded_on: '', execution_id: String($execution.id),
@@ -406,49 +406,53 @@ return [{ json: { quote_no: row.quote_no, version: row.version, subject: 'Quote 
 const before = $('Owner review').last().json;
 const rows = [$('Save the draft'), $('Save version')].filter((n) => n.isExecuted).map((n) => n.last().json);
 const cur = rows.sort((a, b) => b.version - a.version)[0];
-const { edits, problems } = parseEdits($json.data?.Changes);
+const { edits, owner, problems } = parseEdits($json.data?.Changes, JSON.parse(cur.adjustments || '{}'));
 const items = applyEdits(JSON.parse(cur.items_json), edits);
 const book = bookMap($('Price book').all().map((i) => i.json).filter((x) => x.item_id));
 const was = JSON.parse(cur.priced_json);
-const priced = priceQuote({ items, book, afterHours: was.after_hours, zip: cur.zip, config: CONFIG });
+const priced = priceQuote({ items, book, afterHours: was.after_hours, zip: cur.zip, config: CONFIG, owner });
 const flags = JSON.parse(cur.flags || '{}');
 if (problems.length) flags.instructions_to_ignore = [...(flags.instructions_to_ignore ?? []), ...problems.map((p) => 'Revision note: ' + p)];
 const { id, createdAt, updatedAt, ...rest } = cur;
-return [{ json: { ...rest, version: cur.version + 1, status: 'awaiting_owner', items_json: JSON.stringify(items), priced_json: JSON.stringify(priced), diff_json: JSON.stringify(diffQuotes(was, priced)), total_cents: priced.total_cents, needs_person: priced.needs_person.length ? 'yes' : cur.needs_person, flags: JSON.stringify(flags), owner_note: $json.data?.['Note to the customer'] ?? '', execution_id: String($execution.id) } }];
+return [{ json: { ...rest, version: cur.version + 1, status: 'awaiting_owner', items_json: JSON.stringify(items), adjustments: JSON.stringify(owner), priced_json: JSON.stringify(priced), diff_json: JSON.stringify(diffQuotes(was, priced)), total_cents: priced.total_cents, needs_person: priced.needs_person.length ? 'yes' : cur.needs_person, flags: JSON.stringify(flags), owner_note: $json.data?.['Note to the customer'] ?? '', execution_id: String($execution.id) } }];
 `),
     dtInsert('Save version', [7 * X, 1], 'quotes'),
 
-    code('Quote document', [6 * X, 2], ['config', 'dates'], `${CLOCK}
+    ifNode('Anything to send?', [6 * X, 2], `={{ JSON.parse([$('Save the draft'), $('Save version')].filter((n) => n.isExecuted).map((n) => n.last().json).sort((a, b) => b.version - a.version)[0].priced_json).lines.length > 0 }}`),
+    code('Quote document', [7 * X, 2], ['config', 'dates'], `${CLOCK}
 const rows = [$('Save the draft'), $('Save version')].filter((n) => n.isExecuted).map((n) => n.last().json);
 const cur = rows.sort((a, b) => b.version - a.version)[0];
 const sent_on = cur.clock === 'replayed' ? cur.issued : $now.setZone('America/New_York').toISODate();
 const note = $('Owner decided').last().json.data?.['Note to the customer'] || cur.owner_note || '';
-return [{ json: { row: cur, sent_on, note, quote: { quote_no: cur.quote_no, version: cur.version, customer: cur.customer, address: cur.address, issued: sent_on, valid_until: addDays(sent_on, 30), summary: cur.summary, note, priced: JSON.parse(cur.priced_json), diff: cur.diff_json ? JSON.parse(cur.diff_json) : null } } }];
+// The customer's document: price-book lines and the owner's note. Not the model's summary, not the internal revisions.
+return [{ json: { row: cur, sent_on, note, quote: { quote_no: cur.quote_no, version: cur.version, customer: cur.customer, address: cur.address, issued: sent_on, valid_until: addDays(sent_on, 30), note, priced: JSON.parse(cur.priced_json) } } }];
 `),
-    http('Render the quote PDF', [7 * X, 2], { pdf: true, url: `={{ $env.PDF_SERVICE_URL + '/render' }}`, jsonBody: '={{ JSON.stringify({ quote: $json.quote }) }}', file: 'pdf' }),
+    http('Render the quote PDF', [8 * X, 2], { pdf: true, url: `={{ $env.PDF_SERVICE_URL + '/render' }}`, jsonBody: '={{ JSON.stringify({ quote: $json.quote }) }}', file: 'pdf' }),
     code(
       'Quote email',
-      [8 * X, 2],
+      [9 * X, 2],
       ['config', 'links', 'render', 'dates'],
       `
 const d = $('Quote document').first().json;
 const links = responseLinks(($env.PUBLIC_N8N_URL || 'http://localhost:46678') + '/webhook/quote-response', $env.QUOTE_LINK_SECRET, d.quote.quote_no, d.quote.version);
 const { subject, html } = quoteEmail(d.quote, links);
-return { json: { to: d.row.email, subject, html: d.note ? html.replace('</p><p>', '</p><p>' + d.note.replace(/</g, '&lt;') + '</p><p>') : html }, binary: $input.item.binary };
+return { json: { to: d.row.email, subject, html }, binary: $input.item.binary };
 `,
       { mode: 'runOnceForEachItem' },
     ),
-    email('Email the customer', [9 * X, 2], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}', attachments: 'pdf' }, { retryOnFail: false, maxTries: undefined, waitBetweenTries: undefined }),
-    dtUpdate('Mark sent', [10 * X, 2], 'quotes', [['quote_no', `={{ $('Quote document').first().json.row.quote_no }}`], ['version', `={{ $('Quote document').first().json.row.version }}`]], { status: 'sent', sent_on: `={{ $('Quote document').first().json.sent_on }}`, issued: `={{ $('Quote document').first().json.quote.issued }}`, valid_until: `={{ $('Quote document').first().json.quote.valid_until }}`, owner_note: `={{ $('Quote document').first().json.note }}` }),
+    email('Email the customer', [10 * X, 2], { to: '={{ $json.to }}', subject: '={{ $json.subject }}', html: '={{ $json.html }}', attachments: 'pdf' }, { retryOnFail: false, maxTries: undefined, waitBetweenTries: undefined }),
+    dtUpdate('Mark sent', [11 * X, 2], 'quotes', [['quote_no', `={{ $('Quote document').first().json.row.quote_no }}`], ['version', `={{ $('Quote document').first().json.row.version }}`]], { status: 'sent', sent_on: `={{ $('Quote document').first().json.sent_on }}`, issued: `={{ $('Quote document').first().json.quote.issued }}`, valid_until: `={{ $('Quote document').first().json.quote.valid_until }}`, owner_note: `={{ $('Quote document').first().json.note }}` }),
 
-    dtUpdate('Mark declined', [6 * X, 3], 'quotes', [['quote_no', `={{ $('Owner review').last().json.quote_no }}`], ['version', `={{ $('Owner review').last().json.version }}`]], { status: `={{ $json.data?.Decision === 'Decline' ? 'declined_by_owner' : 'no_decision' }}`, owner_note: `={{ $json.data?.['Note to the customer'] ?? '' }}` }),
+    dtUpdate('Mark declined', [6 * X, 3], 'quotes', [['quote_no', `={{ $('Owner review').last().json.quote_no }}`], ['version', `={{ $('Owner review').last().json.version }}`]], { status: `={{ $('Owner decided').last().json.data?.Decision === 'Decline' ? 'declined_by_owner' : $('Owner decided').last().json.data?.Decision === 'Send this quote' ? 'nothing_to_send' : 'no_decision' }}`, owner_note: `={{ $('Owner decided').last().json.data?.['Note to the customer'] ?? '' }}` }),
   ];
   const links = [
     ...connect('POST /quote-request', 'Enquiry'),
     ...connect('POST /inbound-email', 'Enquiry', 'Last quote', 'Quote number', '202: thanks', 'First read', 'Read the enquiry', 'Anything to ask?'),
     ...connect(['Anything to ask?', 0], 'Clarifying question', 'Ask the customer', 'Second read', 'Read it again', 'Price book'),
     ...connect(['Anything to ask?', 1], 'Price book', 'Price it', 'Save the draft', 'Owner review', 'Ask the owner', 'Owner decided'),
-    ...connect(['Owner decided', 0], 'Quote document', 'Render the quote PDF', 'Quote email', 'Email the customer', 'Mark sent'),
+    ...connect(['Owner decided', 0], 'Anything to send?'),
+    ...connect(['Anything to send?', 0], 'Quote document', 'Render the quote PDF', 'Quote email', 'Email the customer', 'Mark sent'),
+    ...connect(['Anything to send?', 1], 'Mark declined'),
     ...connect(['Owner decided', 1], 'Apply the changes', 'Save version', 'Owner review'),
     ...connect(['Owner decided', 2], 'Mark declined'),
   ];
@@ -460,14 +464,14 @@ return { json: { to: d.row.email, subject, html: d.note ? html.replace('</p><p>'
     'Clarifying question': [0, 1], 'Ask the customer': [1, 1], 'Second read': [2, 1], 'Read it again': [3, 1],
     'Price book': [0, 2], 'Price it': [1, 2], 'Save the draft': [2, 2], 'Owner review': [3, 2], 'Ask the owner': [4, 2], 'Owner decided': [5, 2],
     'Apply the changes': [6, 1], 'Save version': [7, 1],
-    'Quote document': [6, 2], 'Render the quote PDF': [7, 2], 'Quote email': [8, 2], 'Email the customer': [9, 2], 'Mark sent': [10, 2],
+    'Anything to send?': [6, 2], 'Quote document': [7, 2], 'Render the quote PDF': [8, 2], 'Quote email': [9, 2], 'Email the customer': [10, 2], 'Mark sent': [11, 2],
     'Mark declined': [6, 2, 1],
   };
   const bands = [
     [0, 0, 7, '## 1 · Take the enquiry and read it\nA website form or an inbound email (Postmark\'s inbound-parse shape). It gets the next quote number, the customer gets an immediate "thanks", and the "Read an enquiry" workflow asks Claude what was asked for.'],
     [1, 0, 3, '## 2 · Ask one question, if one decides the price\nOne email with one question (for example gas or electric, 40 or 50 gallons). The customer answers in a one-field form; this same execution resumes and Claude reads the enquiry again with the answer.'],
     [1, 6, 7, '## Revise\nThe owner\'s changes, priced again as the next version, with what changed.'],
-    [2, 0, 10, '## 3 · Price in code, the owner decides\n`src/price.js` prices the items from the price book: tax on parts, the evening rate, quantity breaks, the service call (waived over $500), permits and the trip charge. The owner gets the quote with anything odd flagged, and sends, revises (version 2 shows what changed) or declines. Only then does the customer get the PDF, with signed accept and question links.'],
+    [2, 0, 11, '## 3 · Price in code, the owner decides\n`src/price.js` prices the items from the price book: tax on parts, the evening rate, quantity breaks, the service call (waived over $500), permits and the trip charge. The owner gets the quote with anything odd flagged, and sends, revises (version 2 shows the owner what changed) or declines. Only then does the customer get the PDF, with signed links to accept, ask or decline.'],
   ];
   return workflow('Quote · read, ask, price, approve, send', layout(n, at, bands), links);
 }
@@ -475,57 +479,93 @@ return { json: { to: d.row.email, subject, html: d.note ? html.replace('</p><p>'
 // ------------------------------------------------------------ 3. customer response
 function response() {
   seq = 200;
-  const page = (title, text) => `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head><body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:#F7F5F0;color:#121417;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0"><div style="max-width:440px;padding:32px;background:#fff;border-top:6px solid #1F3FBF"><div style="font-weight:800;letter-spacing:.04em;color:#1F3FBF">RIDGELINE PLUMBING &amp; DRAIN</div><h1 style="font-size:24px;margin:12px 0">${title}</h1><p style="line-height:1.5">${text}</p><p style="color:#5A5F66">(614) 555-0142</p></div></body></html>`;
+  const page = (name, position, expr) =>
+    node(name, 'n8n-nodes-base.respondToWebhook', 1.4, position, { respondWith: 'text', responseBody: expr, options: { responseCode: 200, responseHeaders: { entries: [{ name: 'content-type', value: 'text/html; charset=utf-8' }] } } });
   const n = [
     webhook('GET /quote-response', [0, 0], 'quote-response', 'GET', 'responseNode'),
+    webhook('POST /quote-response', [0, 0], 'quote-response', 'POST', 'responseNode', {}, { webhookId: 'quote-agent-quote-response-post' }),
     code('Check the link', [X, 0], ['links', 'dates'], `${CLOCK}
 const req = $json;
-const v = verifyLink(req.query ?? {}, $env.QUOTE_LINK_SECRET);
-const { date } = clock(req.headers, req.query?.as_of);
-return [{ json: { ...v, today: date } }];
+// The email link opens a page (GET); only the button on that page (POST) acts,
+// so a mail scanner that opens links cannot accept or decline a quote.
+const posted = Boolean(req.body && req.body.q);
+const params = posted ? req.body : req.query ?? {};
+const v = verifyLink(params, $env.QUOTE_LINK_SECRET);
+const { date } = clock(req.headers, params.as_of);
+return [{ json: { ...v, posted, today: date, params } }];
 `),
     dtGet('Find the quote', [2 * X, 0], 'quotes', [['quote_no', `={{ $json.quote_no || '(none)' }}`]]),
-    code('Decide', [3 * X, 0], [], `
+    code('Decide', [3 * X, 0], ['money', 'render'], `
 const link = $('Check the link').first().json;
 const versions = $('Find the quote').all().map((i) => i.json).filter((r) => r.quote_no);
 const latest = versions.sort((a, b) => b.version - a.version)[0];
 const q = versions.find((r) => r.version === link.version);
 let outcome;
-if (!link.ok) outcome = 'invalid';
-else if (!q) outcome = 'invalid';
+if (!link.ok || !q) outcome = 'invalid';
 else if (latest.version !== q.version) outcome = 'superseded';
 else if (q.status === 'accepted') outcome = 'already_accepted';
 else if (q.status !== 'sent') outcome = 'closed';
-else outcome = link.action === 'accept' ? 'accept' : 'question';
-return [{ json: { outcome, link, quote: q ?? null, latest_version: latest?.version ?? null } }];
+else if (q.valid_until && link.today > q.valid_until) outcome = 'expired';
+else if (!link.posted) outcome = 'confirm';
+else outcome = link.action;
+const priced = q ? JSON.parse(q.priced_json) : null;
+const money = (c) => formatMoney(c, 'USD');
+const pages = {
+  invalid: ['This link is not valid', 'Please use the buttons in the email we sent, or call us.'],
+  superseded: ['This quote was revised', 'We sent you a newer version of this quote. Please use the buttons in the most recent email.'],
+  already_accepted: ['Already accepted', 'You have already accepted this quote. We will be in touch to book the visit.'],
+  closed: ['This quote is closed', 'This quote is no longer open. Call us and we will sort it out.'],
+  expired: ['This quote has expired', 'Prices are good for 30 days. Call us, or reply to the email, for an updated quote.'],
+};
+const ask = { accept: ['Accept quote ' + (q?.quote_no ?? ''), 'Total ' + (priced ? money(priced.total_cents) : '') + (priced?.deposit_cents ? ', with a ' + money(priced.deposit_cents) + ' deposit to book the work.' : '. Nothing to pay until the work is done.'), 'Accept the quote'],
+  question: ['Ask for a change', 'We will tell the owner, who will call you about quote ' + (q?.quote_no ?? '') + '.', 'Ask the owner to call me'],
+  decline: ['Decline quote ' + (q?.quote_no ?? ''), 'No problem. We will stop sending reminders about this quote.', 'Decline the quote'] }[link.action];
+const done = {
+  accept: ['Thank you, it is booked in', 'We have your acceptance and will call you today to agree a time.'],
+  question: ['We will call you', 'The owner has your quote in front of them and will call you today.'],
+  decline: ['Thanks for letting us know', 'We will not send any more reminders about this quote.'],
+};
+const html = outcome === 'confirm'
+  ? responsePage(ask[0], ask[1], { action: '', label: ask[2], fields: { q: link.params.q, v: link.params.v, a: link.params.a, t: link.params.t, ...(link.params.as_of ? { as_of: link.params.as_of } : {}) } })
+  : responsePage(...(pages[outcome] ?? done[outcome]));
+return [{ json: { outcome, link, quote: q ?? null, deposit_cents: priced?.deposit_cents ?? 0, html } }];
 `),
-    switchNode('What did they click?', [4 * X, 0], '={{ $json.outcome }}', ['accept', 'question']),
-    dtUpdate('Mark accepted', [5 * X, -0.5], 'quotes', [['quote_no', '={{ $json.quote.quote_no }}'], ['version', '={{ $json.quote.version }}']], { status: 'accepted', responded_on: `={{ $('Check the link').first().json.today }}` }),
-    code('Deposit', [6 * X, -0.5], [], `
+    switchNode('What did they click?', [4 * X, 0], '={{ $json.outcome }}', ['accept', 'question', 'decline']),
+    dtUpdate('Mark accepted', [5 * X, 0], 'quotes', [['quote_no', '={{ $json.quote.quote_no }}'], ['version', '={{ $json.quote.version }}']], { status: 'accepted', responded_on: `={{ $('Check the link').first().json.today }}` }),
+    code('Deposit', [6 * X, 0], [], `
 const d = $('Decide').first().json;
 const q = d.quote;
-// A 30% deposit on jobs of $1,000 or more; smaller jobs are paid on completion.
-const deposit = q.total_cents >= 100000 ? Math.round(q.total_cents * 0.3) : 0;
-return [{ json: { quote_no: q.quote_no, version: q.version, customer: q.customer, email: q.email, total_cents: q.total_cents, deposit_cents: deposit, requested_on: d.link ? $('Check the link').first().json.today : '', posted_to: $env.DEPOSIT_WEBHOOK_URL || '' } }];
+return [{ json: { quote_no: q.quote_no, version: q.version, customer: q.customer, email: q.email, total_cents: q.total_cents, deposit_cents: d.deposit_cents, requested_on: $('Check the link').first().json.today, posted_to: $env.DEPOSIT_WEBHOOK_URL || '' } }];
 `),
-    dtInsert('Record the deposit request', [7 * X, -0.5], 'deposits'),
-    email('Tell the owner: accepted', [8 * X, -0.5], { to: `={{ $env.OWNER_EMAIL || 'owner@ridgelineplumbing.test' }}`, subject: `={{ 'Accepted: ' + $json.quote_no + ' from ' + $json.customer }}`, html: `={{ '<p><strong>' + $json.customer + '</strong> accepted quote ' + $json.quote_no + ' (v' + $json.version + '), ' + ($json.total_cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) + '.</p><p>' + ($json.deposit_cents ? 'Deposit to invoice: ' + ($json.deposit_cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : 'No deposit: paid on completion.') + '</p><p>Call them to book the visit.</p>' }}` }),
-    node('Page: accepted', 'n8n-nodes-base.respondToWebhook', 1.4, [9 * X, -0.5], { respondWith: 'text', responseBody: page('Thank you, it is booked in', 'We have your acceptance. We will call you today to agree a time. Nothing to pay until we have done the work, unless the quote shows a deposit.'), options: { responseCode: 200, responseHeaders: { entries: [{ name: 'content-type', value: 'text/html; charset=utf-8' }] } } }),
-    email('Tell the owner: question', [5 * X, 0.5], { to: `={{ $env.OWNER_EMAIL || 'owner@ridgelineplumbing.test' }}`, subject: `={{ 'Question about ' + $json.quote.quote_no + ' from ' + $json.quote.customer }}`, html: `={{ '<p>' + $json.quote.customer + ' wants to change or ask about quote ' + $json.quote.quote_no + '. Call ' + ($json.quote.phone || 'them') + ' or reply to ' + $json.quote.email + '.</p>' }}` }),
-    node('Page: question', 'n8n-nodes-base.respondToWebhook', 1.4, [6 * X, 0.5], { respondWith: 'text', responseBody: page('We will call you', 'Thanks. The owner has your quote in front of them and will call you today. You can also reply to the quote email with what you would like changed.'), options: { responseCode: 200, responseHeaders: { entries: [{ name: 'content-type', value: 'text/html; charset=utf-8' }] } } }),
-    node('Page: not valid', 'n8n-nodes-base.respondToWebhook', 1.4, [5 * X, 1.5], { respondWith: 'text', responseBody: `={{ $json.outcome === 'superseded' ? ${JSON.stringify(page('This quote was revised', 'We sent you a newer version of this quote. Please use the buttons in the most recent email.'))} : $json.outcome === 'already_accepted' ? ${JSON.stringify(page('Already accepted', 'You have already accepted this quote. We will be in touch to book the visit.'))} : ${JSON.stringify(page('This link is not valid', 'Please use the buttons in the email we sent, or call us.'))} }}`, options: { responseCode: 200, responseHeaders: { entries: [{ name: 'content-type', value: 'text/html; charset=utf-8' }] } } }),
+    dtInsert('Record the deposit request', [7 * X, 0], 'deposits'),
+    email('Tell the owner: accepted', [8 * X, 0], { to: `={{ $env.OWNER_EMAIL || 'owner@ridgelineplumbing.test' }}`, subject: `={{ 'Accepted: ' + $json.quote_no + ' from ' + $json.customer }}`, html: `={{ '<p><strong>' + $json.customer + '</strong> accepted quote ' + $json.quote_no + ', ' + ($json.total_cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) + '.</p><p>' + ($json.deposit_cents ? 'Deposit to invoice: ' + ($json.deposit_cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : 'No deposit: paid on completion.') + '</p><p>Call them to book the visit.</p>' }}` }),
+    page('Page: accepted', [9 * X, 0], `={{ $('Decide').first().json.html }}`),
+    dtUpdate('Mark question', [5 * X, 1], 'quotes', [['quote_no', '={{ $json.quote.quote_no }}'], ['version', '={{ $json.quote.version }}']], { status: 'question', responded_on: `={{ $('Check the link').first().json.today }}` }),
+    email('Tell the owner: question', [6 * X, 1], { to: `={{ $env.OWNER_EMAIL || 'owner@ridgelineplumbing.test' }}`, subject: `={{ 'Question about ' + $('Decide').first().json.quote.quote_no + ' from ' + $('Decide').first().json.quote.customer }}`, html: `={{ '<p>' + $('Decide').first().json.quote.customer + ' wants to change or ask about quote ' + $('Decide').first().json.quote.quote_no + '. Call ' + ($('Decide').first().json.quote.phone || 'them') + ' or reply to ' + $('Decide').first().json.quote.email + '. Follow-ups have stopped.</p>' }}` }),
+    page('Page: question', [7 * X, 1], `={{ $('Decide').first().json.html }}`),
+    dtUpdate('Mark declined', [5 * X, 2], 'quotes', [['quote_no', '={{ $json.quote.quote_no }}'], ['version', '={{ $json.quote.version }}']], { status: 'declined_by_customer', responded_on: `={{ $('Check the link').first().json.today }}` }),
+    email('Tell the owner: declined', [6 * X, 2], { to: `={{ $env.OWNER_EMAIL || 'owner@ridgelineplumbing.test' }}`, subject: `={{ 'Declined: ' + $('Decide').first().json.quote.quote_no + ' from ' + $('Decide').first().json.quote.customer }}`, html: `={{ '<p>' + $('Decide').first().json.quote.customer + ' declined quote ' + $('Decide').first().json.quote.quote_no + '. No more follow-ups will go out.</p>' }}` }),
+    page('Page: declined', [7 * X, 2], `={{ $('Decide').first().json.html }}`),
+    page('Page: confirm or not valid', [5 * X, 3], '={{ $json.html }}'),
   ];
   const links = [
-    ...connect('GET /quote-response', 'Check the link', 'Find the quote', 'Decide', 'What did they click?'),
+    ...connect('GET /quote-response', 'Check the link'),
+    ...connect('POST /quote-response', 'Check the link', 'Find the quote', 'Decide', 'What did they click?'),
     ...connect(['What did they click?', 0], 'Mark accepted', 'Deposit', 'Record the deposit request', 'Tell the owner: accepted', 'Page: accepted'),
-    ...connect(['What did they click?', 1], 'Tell the owner: question', 'Page: question'),
-    ...connect(['What did they click?', 2], 'Page: not valid'),
+    ...connect(['What did they click?', 1], 'Mark question', 'Tell the owner: question', 'Page: question'),
+    ...connect(['What did they click?', 2], 'Mark declined', 'Tell the owner: declined', 'Page: declined'),
+    ...connect(['What did they click?', 3], 'Page: confirm or not valid'),
   ];
   n.find((x) => x.name === 'What did they click?').parameters.options.fallbackOutput = 'extra';
-  n.find((x) => x.name === 'Mark accepted').parameters.columns.schema.find((c) => c.id === 'status').type = 'string';
-  const at = { 'GET /quote-response': [0, 0], 'Check the link': [1, 0], 'Find the quote': [2, 0], Decide: [3, 0], 'What did they click?': [4, 0], 'Mark accepted': [5, 0, -0.6], Deposit: [6, 0, -0.6], 'Record the deposit request': [7, 0, -0.6], 'Tell the owner: accepted': [8, 0, -0.6], 'Page: accepted': [9, 0, -0.6], 'Tell the owner: question': [5, 0, 0.5], 'Page: question': [6, 0, 0.5], 'Page: not valid': [5, 0, 1.3] };
-  const bands = [[0, 0, 9, '## Customer response\nThe accept and question buttons are signed links (`src/links.js`): the signature covers the quote, the version and the action, so a link for version 1 cannot accept version 2. Acceptance records a deposit request (30% on jobs of $1,000 or more) and tells the owner.']];
-  return workflow('Customer response · signed accept and question links', layout(n, at, bands), links);
+  const at = {
+    'GET /quote-response': [0, 0, -0.5], 'POST /quote-response': [0, 0, 0.5], 'Check the link': [1, 0], 'Find the quote': [2, 0], Decide: [3, 0], 'What did they click?': [4, 0],
+    'Mark accepted': [5, 0, -0.6], Deposit: [6, 0, -0.6], 'Record the deposit request': [7, 0, -0.6], 'Tell the owner: accepted': [8, 0, -0.6], 'Page: accepted': [9, 0, -0.6],
+    'Mark question': [5, 0, 0.4], 'Tell the owner: question': [6, 0, 0.4], 'Page: question': [7, 0, 0.4],
+    'Mark declined': [5, 0, 1.4], 'Tell the owner: declined': [6, 0, 1.4], 'Page: declined': [7, 0, 1.4],
+    'Page: confirm or not valid': [5, 0, 2.4],
+  };
+  const bands = [[0, 0, 9, '## Customer response\nThe accept, question and decline buttons are signed links (`src/links.js`) over the quote, version and action. The link opens a page; only the button on that page acts, so a mail scanner that opens links cannot accept a quote. Expired, revised or already-accepted quotes get a page saying so. Acceptance records the deposit request; a question or a decline stops the follow-ups.']];
+  return workflow('Customer response · signed accept, question and decline links', layout(n, at, bands), links);
 }
 
 // ------------------------------------------------------------ 4. follow-ups

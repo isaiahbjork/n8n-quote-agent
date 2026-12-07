@@ -2,7 +2,7 @@
   "played": {
     "from": "2026-11-16",
     "to": "2026-11-25",
-    "seconds": 6
+    "seconds": 12
   },
   "quotes": [
     {
@@ -40,8 +40,12 @@
         },
         {
           "step": "quote emailed",
-          "subject": "Your quote from Ridgeline: $2,171.60 (revised)",
+          "subject": "Your quote from Ridgeline: $2,171.60",
           "attachments": 1
+        },
+        {
+          "step": "confirmation page",
+          "page": "Accept quote Q-1001"
         },
         {
           "step": "customer clicked accept on 2026-11-18",
@@ -147,6 +151,10 @@
           "attachments": 1
         },
         {
+          "step": "confirmation page",
+          "page": "Accept quote Q-1003"
+        },
+        {
           "step": "customer clicked accept on 2026-11-19",
           "page": "Thank you, it is booked in"
         }
@@ -195,6 +203,10 @@
           "step": "quote emailed",
           "subject": "Your quote from Ridgeline: $494.52",
           "attachments": 1
+        },
+        {
+          "step": "confirmation page",
+          "page": "Accept quote Q-1004"
         },
         {
           "step": "customer clicked accept on 2026-11-21",
@@ -295,6 +307,10 @@
           "step": "quote emailed",
           "subject": "Your quote from Ridgeline: $336.25",
           "attachments": 1
+        },
+        {
+          "step": "confirmation page",
+          "page": "Accept quote Q-1006"
         },
         {
           "step": "customer clicked accept on 2026-11-21",

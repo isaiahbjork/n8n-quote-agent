@@ -17,6 +17,23 @@ test('a 50-gallon gas swap is $1,850 before tax, as on the website', () => {
   assert.equal(line(q, 'FEE-HAUL').amount_cents, 4500);
   assert.equal(q.tax_cents, 8760); // 8% of the $1,095.00 tank only
   assert.equal(q.total_cents, 185000 + 4500 + 8760);
+  assert.equal(q.deposit_cents, Math.round((185000 + 4500 + 8760) * 0.3)); // 30% from $1,000
+  assert.equal(price([['DRN-KITCHEN', 1]]).deposit_cents, 0);
+});
+
+test('the owner can waive a fee, discount the work and add their own line', () => {
+  const q = price([['FIX-DISPOSAL-LABOR', 1], ['FIX-DISPOSAL-12', 1]], { zip: '45202', owner: { waive: ['FEE-TRIP'], discount_bp: 1000, custom: [{ name: 'Access panel', cents: 8500 }] } });
+  assert.equal(line(q, 'FEE-TRIP').amount_cents, 0);
+  assert.equal(line(q, 'OWNER-LINE').amount_cents, 8500);
+  // 10% of the work (169 + 159 + 85 = 413.00) is 41.30; tax is 8% of the part less its share of the discount
+  assert.equal(line(q, 'OWNER-DISCOUNT').amount_cents, -4130);
+  assert.equal(q.tax_cents, Math.round((15900 - 1590) * 0.08));
+});
+
+test('no ZIP: no trip charge guessed, the owner is told to check', () => {
+  const q = price([['DRN-KITCHEN', 1]], { zip: '' });
+  assert.equal(line(q, 'FEE-TRIP'), undefined);
+  assert.deepEqual(q.needs_person.map((n) => n.item_id), ['FEE-TRIP']);
 });
 
 test('a small job pays the service call; labor is not taxed', () => {

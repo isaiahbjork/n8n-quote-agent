@@ -3,8 +3,15 @@ import assert from 'node:assert/strict';
 import { diffQuotes, parseEdits, applyEdits } from '../src/diff.js';
 
 test('the owner writes one change per line', () => {
-  assert.deepEqual(parseEdits('WH-EXPANSION 1\nremove DRN-JET\n\n  fix-supply 2 '), { edits: [{ item_id: 'WH-EXPANSION', quantity: 1 }, { item_id: 'DRN-JET', quantity: 0 }, { item_id: 'FIX-SUPPLY', quantity: 2 }], problems: [] });
+  const r = parseEdits('WH-EXPANSION 1\nremove DRN-JET\n\n  fix-supply 2 \nwaive FEE-TRIP\ndiscount 7.5%\nadd "Access panel cut and capped" 85.00');
+  assert.deepEqual(r.edits, [{ item_id: 'WH-EXPANSION', quantity: 1 }, { item_id: 'DRN-JET', quantity: 0 }, { item_id: 'FIX-SUPPLY', quantity: 2 }]);
+  assert.deepEqual(r.owner, { waive: ['FEE-TRIP'], discount_bp: 750, custom: [{ name: 'Access panel cut and capped', cents: 8500 }] });
+  assert.deepEqual(r.problems, []);
   assert.equal(parseEdits('add a camera please').problems.length, 1);
+});
+
+test('adjustments carry over from earlier versions', () => {
+  assert.deepEqual(parseEdits('discount 5%', { waive: ['FEE-TRIP'], discount_bp: 1000, custom: [] }).owner, { waive: ['FEE-TRIP'], discount_bp: 500, custom: [] });
 });
 
 test('edits set, add and remove items', () => {

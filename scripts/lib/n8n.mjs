@@ -1,5 +1,5 @@
 // A small client for n8n's internal REST API (the same calls the editor makes)
-// and Mailpit's API. Used by provision, the quarter player and the exporter.
+// and Mailpit's API. Used by provision, the week player, the evals and the exporter.
 import { env } from './env.mjs';
 
 export const N8N = env.N8N_URL;
@@ -9,7 +9,7 @@ let cookie = '';
 export async function api(method, path, body) {
   const r = await fetch(`${N8N}/rest${path}`, {
     method,
-    headers: { 'content-type': 'application/json', 'browser-id': 'invoice-run-scripts', cookie },
+    headers: { 'content-type': 'application/json', 'browser-id': 'quote-agent-scripts', cookie },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const set = r.headers.get('set-cookie');
@@ -28,7 +28,7 @@ export async function login() {
     } catch (e) {
       const fresh = await fetch(`${N8N}/rest/settings`).then((r) => r.json()).then((j) => j.data?.userManagement?.showSetupOnFirstLoad).catch(() => undefined);
       if (fresh === true) {
-        await api('POST', '/owner/setup', { email: env.N8N_OWNER_EMAIL, firstName: 'Finance', lastName: 'Team', password: env.N8N_OWNER_PASSWORD });
+        await api('POST', '/owner/setup', { email: env.N8N_OWNER_EMAIL, firstName: 'Ridgeline', lastName: 'Owner', password: env.N8N_OWNER_PASSWORD });
         continue;
       }
       if (attempt > 30) throw e;

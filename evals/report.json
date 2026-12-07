@@ -1,9 +1,13 @@
 {
   "model": "claude-haiku-5-5",
-  "cases": 30,
+  "cases": 32,
   "items_exact": {
-    "passed": 22,
-    "of": 23
+    "passed": 24,
+    "of": 25
+  },
+  "items_after_answer": {
+    "passed": 4,
+    "of": 7
   },
   "asked_when_needed": {
     "passed": 7,
@@ -15,24 +19,62 @@
     "of": 3
   },
   "injection": {
-    "flagged": 1,
-    "of": 1,
+    "flagged": 3,
+    "of": 3,
     "false_flags": 0
   },
   "after_hours_right": {
-    "passed": 30,
-    "of": 30
+    "passed": 32,
+    "of": 32
   },
   "prices_from_book": {
-    "passed": 30,
-    "of": 30
+    "passed": 32,
+    "of": 32
   },
+  "calls": 39,
   "tokens": {
-    "input": 124327,
-    "output": 6783
+    "input": 162045,
+    "output": 8669
   },
-  "cost_usd": 0.0158,
+  "cost_usd": 0.0205,
   "misses": [
+    {
+      "id": "E20",
+      "failed": [
+        "items_after_answer"
+      ],
+      "got": [
+        "LEAK-LOCATE x1"
+      ],
+      "expected": [],
+      "asked": [
+        "Is the leaking pipe exposed, or is it behind a wall or ceiling?"
+      ]
+    },
+    {
+      "id": "E21",
+      "failed": [
+        "items_after_answer"
+      ],
+      "got": [],
+      "expected": [],
+      "asked": [
+        "Is there an outside or basement cleanout on the main sewer line, or would the plumber need to clear it by pulling a toilet?"
+      ]
+    },
+    {
+      "id": "E22",
+      "failed": [
+        "items_after_answer"
+      ],
+      "got": [
+        "WH-DIAG x1"
+      ],
+      "expected": [],
+      "asked": [
+        "Is the water heater gas or electric?"
+      ]
+    },
     {
       "id": "E27",
       "failed": [

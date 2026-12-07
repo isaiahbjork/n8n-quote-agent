@@ -31,10 +31,6 @@ export function parseScaled(value, places) {
 
 /** "1,250.50" -> 125050 */
 export const toCents = (value) => parseScaled(value, 2);
-/** "7.5" -> 7500 */
-export const toMilli = (value) => parseScaled(value, 3);
-/** "20" (percent) -> 2000 basis points */
-export const toBasisPoints = (value) => parseScaled(value, 2);
 
 /**
  * Integer division rounded half away from zero, on BigInt so that
@@ -51,11 +47,11 @@ export function divRound(numerator, denominator) {
   return Number(negative ? -q : q);
 }
 
-const SYMBOL = { GBP: '£', USD: '$', EUR: '€' };
+const SYMBOL = { USD: '$', GBP: '£', EUR: '€' };
 
 /**
- * 125050, "GBP" -> "£1,250.50". Grouping and symbol only; the same format on
- * the PDF, in emails and in the approval summary.
+ * 125050, "USD" -> "$1,250.50". Grouping and symbol only; the same format on
+ * the PDF and in every email.
  * @param {number} cents
  * @param {string} currency
  */
@@ -68,16 +64,4 @@ export function formatMoney(cents, currency) {
   const frac = String(abs % 100).padStart(2, '0');
   const symbol = SYMBOL[currency] ?? `${currency} `;
   return `${sign}${symbol}${whole}.${frac}`;
-}
-
-/** 7500 -> "7.5", 1000 -> "1" */
-export function formatQty(milli) {
-  const whole = Math.trunc(milli / 1000);
-  const frac = String(Math.abs(milli % 1000)).padStart(3, '0').replace(/0+$/, '');
-  return frac ? `${whole}.${frac}` : String(whole);
-}
-
-/** 2000 -> "20%", 750 -> "7.5%" */
-export function formatPercent(bp) {
-  return `${formatQty(bp * 10)}%`;
 }

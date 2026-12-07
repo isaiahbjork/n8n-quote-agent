@@ -1,5 +1,5 @@
 // Checks the committed recordings: executions/week.json (the sample week
-// played through n8n) and evals/report.json (30 enquiries read by Claude).
+// played through n8n) and evals/report.json (32 enquiries read by Claude).
 // To produce them again with no key: npm run up && npm run week (replays the tapes).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

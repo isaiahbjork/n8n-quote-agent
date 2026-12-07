@@ -69,7 +69,7 @@ function send(res, status, body, type = 'application/json') {
 }
 
 function checkQuote(q) {
-  for (const k of ['quote_no', 'version', 'customer', 'issued', 'valid_until', 'summary', 'priced']) {
+  for (const k of ['quote_no', 'version', 'customer', 'issued', 'valid_until', 'priced']) {
     if (q?.[k] === undefined) throw Object.assign(new Error(`quote is missing "${k}"`), { status: 422 });
   }
 }

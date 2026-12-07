@@ -11,6 +11,8 @@
  * @property {string[]} serviceZipPrefixes ZIPs outside these get the trip charge
  * @property {number} maxQuantity          A quantity above this goes to a person
  * @property {number[]} followUpDays        Days after sending for the follow-up emails
+ * @property {number} depositRateBp        Deposit on larger jobs, basis points (3000 = 30%)
+ * @property {number} depositFromCents     Jobs from this total take a deposit
  * @property {string} model                Claude model that reads enquiries
  */
 
@@ -32,6 +34,8 @@ export const CONFIG = {
   serviceZipPrefixes: ['430', '432'],
   maxQuantity: 12,
   followUpDays: [2, 5],
+  depositRateBp: 3000,
+  depositFromCents: 100000,
   model: 'claude-haiku-5-5',
 };
 

@@ -20,8 +20,11 @@ const LINE = '#D9D5CC';
 const PAPER = '#F7F5F0';
 
 /**
- * The quote document.
- * @param {any} q   { quote_no, version, customer, address, issued, valid_until, summary, priced, diff? }
+ * The quote document the customer gets. Everything on it comes from the price
+ * book, the rules and the owner: the model's own wording (its summary for the
+ * owner) never reaches the customer, and revisions made before sending are not
+ * shown, because the customer never saw the earlier version.
+ * @param {any} q   { quote_no, customer, address, issued, valid_until, note, priced }
  * @param {import('./config.js').QuoteConfig['business']} biz
  * @param {{ fontCss?: string }} [opts]
  */
@@ -32,10 +35,8 @@ export function quoteHtml(q, biz, opts = {}) {
       (l) => `<tr${l.category === 'fee' ? ' class="fee"' : ''}><td>${esc(l.name)}${l.note ? `<span>${esc(l.note)}</span>` : ''}</td><td class="n">${l.qty}</td><td class="n">${usd(l.unit_cents)}</td><td class="n">${l.discount_cents ? `&minus;${usd(l.discount_cents)}` : ''}</td><td class="n b">${usd(l.amount_cents)}</td></tr>`,
     )
     .join('');
-  const changes = q.diff?.changes?.length
-    ? `<div class="diff"><div class="lab">Changed from version ${q.version - 1}</div>${q.diff.changes
-        .map((c) => `<div>${c.kind === 'added' ? '+ Added' : c.kind === 'removed' ? '&minus; Removed' : '~ Changed'} ${esc(c.name)}${c.kind === 'changed' ? ` (${c.from_qty} &rarr; ${c.qty})` : ''}</div>`)
-        .join('')}<div>Total ${usd(q.diff.total_from_cents)} &rarr; ${usd(q.diff.total_to_cents)}</div></div>`
+  const deposit = p.deposit_cents
+    ? `<tr><td>Deposit to book the work (${(p.deposit_rate_bp / 100).toFixed(0)}%), due on acceptance</td><td class="n">${usd(p.deposit_cents)}</td></tr>`
     : '';
   return `<!doctype html><html><head><meta charset="utf-8"><title>Quote ${esc(q.quote_no)}</title><style>
 ${opts.fontCss ?? ''}
@@ -67,18 +68,16 @@ tr.fee td { color: ${STEEL}; }
 .sums { width: 45%; margin: 0.15in 0 0 auto; }
 .sums td { padding: 4px 0; border: 0; }
 .sums .t td { border-top: 2px solid ${INK}; padding-top: 8px; font-weight: 700; font-size: 12pt; }
-.diff { margin-top: 0.2in; padding: 10px 14px; border: 1px dashed ${COBALT}; font-size: 9pt; }
 .foot { position: absolute; left: 0.65in; right: 0.65in; bottom: 0.55in; font-size: 8.4pt; color: ${STEEL}; }
 .accept { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: ${COBALT}; color: #fff; font-size: 9.6pt; margin-bottom: 0.18in; }
 .accept b { font-family: 'Shoulders', sans-serif; font-size: 14pt; letter-spacing: 0.04em; text-transform: uppercase; }
 </style></head><body><div class="page"><div class="band"></div>
 <div class="top"><div><div class="brand">Ridgeline<small>Plumbing &amp; Drain</small></div><div class="biz">${biz.address.map(esc).join(' &middot; ')} &middot; ${esc(biz.phone)}</div></div>
-<div class="doc"><div class="k">Quote${q.version > 1 ? ` &middot; version ${q.version}` : ''}</div><div class="no">${esc(q.quote_no)}</div></div></div>
+<div class="doc"><div class="k">Quote</div><div class="no">${esc(q.quote_no)}</div></div></div>
 <div class="meta"><div><div class="lab">For</div><strong>${esc(q.customer)}</strong><br>${esc(q.address || '')}</div><div><div class="lab">Issued</div>${formatDate(q.issued)}</div><div><div class="lab">Good until</div>${formatDate(q.valid_until)}</div><div style="text-align:right"><div class="lab">Total</div><div class="big">${usd(p.total_cents)}</div></div></div>
-<div class="job">${esc(q.summary)}</div>
-${changes}
+${q.note ? `<div class="job">${esc(q.note)}</div>` : ''}
 <table><thead><tr><th>Work and parts</th><th>Qty</th><th>Each</th><th>Off</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table>
-<table class="sums"><tr><td>Subtotal</td><td class="n">${usd(p.subtotal_cents)}</td></tr><tr><td>Sales tax on parts (${(p.tax_rate_bp / 100).toFixed(1)}%)</td><td class="n">${usd(p.tax_cents)}</td></tr><tr class="t"><td>Total</td><td class="n">${usd(p.total_cents)}</td></tr></table>
+<table class="sums"><tr><td>Subtotal</td><td class="n">${usd(p.subtotal_cents)}</td></tr><tr><td>Sales tax on parts (${(p.tax_rate_bp / 100).toFixed(1)}%)</td><td class="n">${usd(p.tax_cents)}</td></tr><tr class="t"><td>Total</td><td class="n">${usd(p.total_cents)}</td></tr>${deposit}</table>
 <div class="foot"><div class="accept"><span>Reply to this quote from the email it came with: accept, or ask for a change.</span><b>Flat price</b></div>
 Flat prices from our price book: the price is the price, whatever the job takes. Parts carry a one-year warranty, labor two years. ${esc(biz.license)}. Licensed, bonded and insured.</div>
 </div></body></html>`;
@@ -93,9 +92,9 @@ const button = (href, label, primary) =>
 export function quoteEmail(q, links) {
   const first = String(q.customer).split(' ')[0];
   return {
-    subject: `Your quote from Ridgeline: ${usd(q.priced.total_cents)}${q.version > 1 ? ` (revised)` : ''}`,
+    subject: `Your quote from Ridgeline: ${usd(q.priced.total_cents)}`,
     html: wrap(
-      `<p>Hi ${esc(first)},</p><p>Here is your quote for: ${esc(q.summary)} It comes to <strong>${usd(q.priced.total_cents)}</strong>, flat, and is good until ${formatDate(q.valid_until)}. The PDF is attached.</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}</p><p style="color:${STEEL};font-size:13px">Or just reply to this email.</p>`,
+      `<p>Hi ${esc(first)},</p>${q.note ? `<p>${esc(q.note)}</p>` : ''}<p>Your quote ${esc(q.quote_no)} comes to <strong>${usd(q.priced.total_cents)}</strong>, a flat price, good until ${formatDate(q.valid_until)}.${q.priced.deposit_cents ? ` A deposit of ${usd(q.priced.deposit_cents)} books the work.` : ''} The PDF lists every line.</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}${button(links.decline, 'No thanks')}</p><p style="color:${STEEL};font-size:13px">Or reply to this email.</p>`,
     ),
   };
 }
@@ -106,7 +105,7 @@ export function followUpEmail(q, n, links) {
   const lead = n === 1 ? `Just checking you got the quote we sent on ${formatDate(q.sent_on)} (${usd(Number(q.total_cents))}).` : `Your quote ${esc(q.quote_no)} (${usd(Number(q.total_cents))}) is still open. If the timing or the price does not work, tell us and we will see what we can do.`;
   return {
     subject: n === 1 ? `Your Ridgeline quote ${q.quote_no}` : `Still need that plumbing work? Quote ${q.quote_no}`,
-    html: wrap(`<p>Hi ${esc(first)},</p><p>${lead}</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}</p>`),
+    html: wrap(`<p>Hi ${esc(first)},</p><p>${lead}</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}${button(links.decline, 'No thanks')}</p>`),
   };
 }
 
@@ -128,21 +127,29 @@ export function ownerReviewHtml(q) {
   const warn = (title, items) => (items.length ? `<div style="margin:10px 0 0;padding:8px 10px;background:#fff4d6;border-left:3px solid ${SIGNAL};font-size:12px"><strong>${title}</strong><br>${items.map(esc).join('<br>')}</div>` : '');
   const f = q.flags ?? {};
   const changes = q.diff?.changes?.length
-    ? `<div style="margin:10px 0 0;padding:8px 10px;border:1px dashed ${COBALT};font-size:12px"><strong>Version ${q.version}, changed from ${q.version - 1}</strong><br>${q.diff.changes.map((c) => `${c.kind} ${esc(c.name)}${c.kind === 'changed' ? ` (${c.from_qty} &rarr; ${c.qty})` : ''}`).join('<br>')}<br>Total ${usd(q.diff.total_from_cents)} &rarr; ${usd(q.diff.total_to_cents)}</div>`
+    ? `<div style="margin:10px 0 0;padding:8px 10px;border:1px dashed ${COBALT};font-size:12px"><strong>Version ${q.version}, changed from ${q.version - 1} (the customer sees only the version you send)</strong><br>${q.diff.changes.map((c) => `${c.kind} ${esc(c.name)}${c.kind === 'changed' ? ` (${c.from_qty} &rarr; ${c.qty})` : ''}`).join('<br>')}<br>Total ${usd(q.diff.total_from_cents)} &rarr; ${usd(q.diff.total_to_cents)}</div>`
     : '';
   return [
     `<div style="text-align:left;font-size:13px;color:${INK};line-height:1.45">`,
     `<div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:${STEEL}">Quote ${esc(q.quote_no)}${q.version > 1 ? ` &middot; version ${q.version}` : ''}</div>`,
     `<div style="font-size:17px;font-weight:600;margin:3px 0 2px">${esc(q.customer)}: ${usd(p.total_cents)}</div>`,
     `<div style="color:${STEEL};font-size:12px;margin-bottom:8px">${esc(q.address || '')}</div>`,
-    `<p style="margin:0 0 8px">${esc(q.summary)}</p>`,
+    `<p style="margin:0 0 8px">${esc(q.summary)} <span style="color:${STEEL};font-size:11px">(Claude's summary, for you only)</span></p>`,
     q.question ? `<p style="margin:0 0 8px;font-size:12px;color:${STEEL}">We asked: ${esc(q.question)}<br>They said: ${esc(q.answer || '(no answer)')}</p>` : '',
     changes,
     `<table style="border-collapse:collapse;width:100%;margin-top:6px">${rows}<tr><td style="${td}">Sales tax on parts</td><td style="${tdR}">${usd(p.tax_cents)}</td></tr><tr><td style="${td}"><strong>Total</strong></td><td style="${tdR}"><strong>${usd(p.total_cents)}</strong></td></tr></table>`,
     warn('The enquiry asked for this; we did not act on it:', f.instructions_to_ignore ?? []),
     warn('Not priced, needs you:', [...(p.needs_person ?? []).map((n) => n.reason), ...(f.unmatched ?? []).map((u) => `${u.request} (${u.reason})`)]),
     warn('Still unclear after the customer answered:', (f.missing ?? []).map((m) => m.question)),
-    `<p style="margin:10px 0 0;font-size:12px;color:${STEEL}">Every price comes from the price book. To revise, write one change per line: <code>DRN-CAMERA 1</code> sets a quantity, <code>remove DRN-JET</code> takes a line off.</p>`,
+    p.lines.length ? '' : warn('Nothing on this quote is priced.', ['Decline it and call the customer; "Send" will not send an empty quote.']),
+    `<p style="margin:10px 0 0;font-size:12px;color:${STEEL}">Every price comes from the price book. To revise, one change per line: <code>DRN-CAMERA 1</code> sets a quantity, <code>remove DRN-JET</code> takes a line off, <code>waive FEE-TRIP</code> drops a fee, <code>discount 10%</code> takes 10% off the work, <code>add "Access panel" 85.00</code> adds your own line.</p>`,
     `</div>`,
   ].join('');
+}
+
+/** A small page for the customer after they click a link; `form` adds a confirm button that POSTs back. */
+export function responsePage(title, text, form = null) {
+  const fields = form ? Object.entries(form.fields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('') : '';
+  const button = form ? `<form method="POST" action="${esc(form.action)}" style="margin-top:18px">${fields}<button type="submit" style="font:600 15px -apple-system,Helvetica,Arial,sans-serif;padding:12px 20px;border:0;border-radius:6px;background:${COBALT};color:#fff;cursor:pointer">${esc(form.label)}</button></form>` : '';
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:${PAPER};color:${INK};display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0"><div style="max-width:460px;padding:32px;background:#fff;border-top:6px solid ${COBALT}"><div style="font-weight:800;letter-spacing:.04em;color:${COBALT}">RIDGELINE PLUMBING &amp; DRAIN</div><h1 style="font-size:24px;margin:12px 0">${esc(title)}</h1><p style="line-height:1.5">${esc(text)}</p>${button}<p style="color:${STEEL}">(614) 555-0142</p></div></body></html>`;
 }

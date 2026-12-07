@@ -109,8 +109,12 @@ for (let day = from; day <= last; day = addDays(day, 1)) {
   for (const e of week.enquiries.filter((x) => x.on === day)) await enquire(day, e);
   for (const e of week.enquiries.filter((x) => x.customer_response?.on === day)) {
     const q = quotes.find((x) => x.customer === e.customer.name);
-    const r = await fetch(`${acceptLinks.get(q.quote_no)}&as_of=${day}`, { headers: { 'user-agent': BROWSER, ...RUN } });
+    // The link opens a confirmation page; the customer presses its button (a POST).
+    const confirm = await (await fetch(`${acceptLinks.get(q.quote_no)}&as_of=${day}`, { headers: { 'user-agent': BROWSER, ...RUN } })).text();
+    const fields = Object.fromEntries([...confirm.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map((m) => [m[1], m[2].replace(/&amp;/g, '&')]));
+    const r = await fetch(`${acceptLinks.get(q.quote_no)}&as_of=${day}`, { method: 'POST', headers: { 'user-agent': BROWSER, 'content-type': 'application/x-www-form-urlencoded', ...RUN }, body: new URLSearchParams(fields) });
     const page = await r.text();
+    q.steps.push({ step: 'confirmation page', page: confirm.match(/<h1[^>]*>([^<]+)</)?.[1] });
     q.steps.push({ step: `customer clicked accept on ${day}`, page: page.match(/<h1[^>]*>([^<]+)</)?.[1] });
     say(day, `  ${q.customer} accepted ${q.quote_no}: ${r.status} "${page.match(/<h1[^>]*>([^<]+)</)?.[1]}"`);
     await waitIdle(ids.response);
@@ -119,7 +123,7 @@ for (let day = from; day <= last; day = addDays(day, 1)) {
   if (!f.ok) throw new Error(`follow-ups ${day}: ${f.status}`);
 }
 
-// A forged acceptance (wrong signature) and an old version's link are refused.
+// A forged acceptance (wrong signature) is refused.
 const any = [...acceptLinks.entries()][0];
 const forged = await fetch(any[1].replace(/t=[0-9a-f]+/, 't=' + '0'.repeat(32)), { headers: { 'user-agent': BROWSER } });
 const forgedTitle = (await forged.text()).match(/<h1[^>]*>([^<]+)</)?.[1];
@@ -193,7 +197,7 @@ const report = {
 fs.mkdirSync(path.join(root, 'executions'), { recursive: true });
 fs.writeFileSync(path.join(root, 'executions', 'week.json'), JSON.stringify(report, null, 2) + '\n');
 
-const ok = fromBook === lines && !report.follow_ups.missing.length && !report.follow_ups.extra.length && forgedTitle === 'This link is not valid' && report.mail.failure_alerts === 0;
+const ok = fromBook === lines && !report.follow_ups.missing.length && !report.follow_ups.extra.length && forgedTitle === 'This link is not valid' && report.mail.failure_alerts === 0 && report.quotes.filter((q) => q.status === 'accepted').length === week.enquiries.filter((e) => e.customer_response?.action === 'accept').length;
 console.log(
   [
     ...report.quotes.map((q) => `${q.quote_no} ${q.customer.padEnd(16)} ${q.status.padEnd(18)} ${q.versions.map((v) => `v${v.version} $${(v.total_cents / 100).toFixed(2)}`).join(' -> ')}`),

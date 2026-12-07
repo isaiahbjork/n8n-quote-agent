@@ -21,28 +21,31 @@ export function diffQuotes(before, after) {
 }
 
 /**
- * The owner's edits from the approval form, one per line:
- *   DRN-CAMERA 1      set the quantity (adds the item if it is not there)
- *   remove DRN-JET    take it off
+ * The owner's edits from the review form, one per line:
+ *   DRN-CAMERA 1              set a price-book item's quantity (adds it if missing)
+ *   remove DRN-JET            take an item off
+ *   waive FEE-TRIP            drop a fee the rules added
+ *   discount 10%              take a percentage off the work
+ *   add "Access panel" 85.00  the owner's own line, at the owner's price
  * @param {string} text
- * @returns {{ edits: { item_id: string, quantity: number }[], problems: string[] }}
+ * @param {{ waive?: string[], discount_bp?: number, custom?: { name: string, cents: number }[] }} [before]  adjustments from earlier versions
  */
-export function parseEdits(text) {
+export function parseEdits(text, before = {}) {
   const edits = [];
   const problems = [];
+  const owner = { waive: [...(before.waive ?? [])], discount_bp: before.discount_bp ?? 0, custom: [...(before.custom ?? [])] };
   for (const raw of String(text ?? '').split('\n')) {
     const line = raw.trim();
     if (!line) continue;
-    let m = line.match(/^remove\s+([A-Z0-9-]+)$/i);
-    if (m) {
-      edits.push({ item_id: m[1].toUpperCase(), quantity: 0 });
-      continue;
-    }
-    m = line.match(/^([A-Z0-9-]+)\s+(\d{1,3})$/i);
-    if (m) edits.push({ item_id: m[1].toUpperCase(), quantity: Number(m[2]) });
-    else problems.push(`could not read "${line}"; write "ITEM-ID quantity" or "remove ITEM-ID"`);
+    let m;
+    if ((m = line.match(/^remove\s+([A-Z0-9-]+)$/i))) edits.push({ item_id: m[1].toUpperCase(), quantity: 0 });
+    else if ((m = line.match(/^waive\s+(FEE-[A-Z0-9-]+)$/i))) owner.waive.push(m[1].toUpperCase());
+    else if ((m = line.match(/^discount\s+(\d{1,2}(?:\.\d{1,2})?)\s*%$/i))) owner.discount_bp = Math.round(Number(m[1]) * 100);
+    else if ((m = line.match(/^add\s+"([^"]{2,80})"\s+\$?(\d{1,5}(?:\.\d{2})?)$/i))) owner.custom.push({ name: m[1], cents: Math.round(Number(m[2]) * 100) });
+    else if ((m = line.match(/^([A-Z0-9-]+)\s+(\d{1,3})$/i))) edits.push({ item_id: m[1].toUpperCase(), quantity: Number(m[2]) });
+    else problems.push(`could not read "${line}"`);
   }
-  return { edits, problems };
+  return { edits, owner, problems };
 }
 
 /** Applies edits to the item list the quote was priced from. */
