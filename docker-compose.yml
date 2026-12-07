@@ -22,6 +22,7 @@ services:
       - QUOTE_LINK_SECRET=${QUOTE_LINK_SECRET:-local-link-secret-8e41c2}
       - RUN_WEBHOOK_TOKEN=${RUN_WEBHOOK_TOKEN:-local-run-token-31f9aa}
       - OWNER_EMAIL=owner@ridgelineplumbing.test
+      - PUBLIC_N8N_URL=${PUBLIC_N8N_URL:-http://localhost:46678}
       - QUOTE_FROM=Ridgeline Plumbing & Drain <quotes@ridgelineplumbing.test>
     extra_hosts: ["host.docker.internal:host-gateway"]
     volumes: ["n8n_data:/home/node/.n8n"]

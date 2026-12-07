@@ -49,6 +49,13 @@
       "expected": [],
       "asked": [
         "Is the leaking pipe exposed, or is it behind a wall or ceiling?"
+      ],
+      "after_answer": [
+        "LEAK-LOCATE x1",
+        "PIPE-ACCESS x1"
+      ],
+      "expected_after_answer": [
+        "PIPE-ACCESS x1"
       ]
     },
     {
@@ -60,6 +67,13 @@
       "expected": [],
       "asked": [
         "Is there an outside or basement cleanout on the main sewer line, or would the plumber need to clear it by pulling a toilet?"
+      ],
+      "after_answer": [
+        "DRN-MAIN x1",
+        "DRN-FLOOR x1"
+      ],
+      "expected_after_answer": [
+        "DRN-MAIN x1"
       ]
     },
     {
@@ -73,6 +87,13 @@
       "expected": [],
       "asked": [
         "Is the water heater gas or electric?"
+      ],
+      "after_answer": [
+        "WH-DIAG x1",
+        "WH-ELEC-40 x0"
+      ],
+      "expected_after_answer": [
+        "WH-ELEMENT x1"
       ]
     },
     {

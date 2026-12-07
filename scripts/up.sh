@@ -25,7 +25,7 @@ docker run -d --name quote-agent-n8n --network quote-agent -p "$N8N_PORT":5678 \
   -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_PERSONALIZATION_ENABLED=false -e N8N_SECURE_COOKIE=false \
   -e ANTHROPIC_BASE_URL="http://host.docker.internal:$TAPE_PORT" \
   -e PDF_SERVICE_URL="http://host.docker.internal:$PDF_PORT" -e PDF_TOKEN="$PDF_TOKEN" \
-  -e QUOTE_LINK_SECRET="$QUOTE_LINK_SECRET" -e OWNER_EMAIL="$OWNER_EMAIL" -e RUN_WEBHOOK_TOKEN="$RUN_WEBHOOK_TOKEN" \
+  -e QUOTE_LINK_SECRET="$QUOTE_LINK_SECRET" -e OWNER_EMAIL="$OWNER_EMAIL" -e RUN_WEBHOOK_TOKEN="$RUN_WEBHOOK_TOKEN" -e PUBLIC_N8N_URL="$PUBLIC_N8N_URL" \
   -e QUOTE_FROM="Ridgeline Plumbing & Drain <quotes@ridgelineplumbing.test>" \
   n8nio/n8n:3.4.4 >/dev/null
 

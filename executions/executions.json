@@ -1,37 +1,38 @@
 [
   {
-    "execution_id": "309",
+    "execution_id": "431",
     "workflow": "Quote",
     "status": "success",
-    "started": "2026-12-07T13:13:43.353Z",
-    "node_ms": 3010,
+    "started": "2026-12-07T13:32:57.887Z",
+    "node_ms": 1888,
     "path": [
-      "POST /quote-request (7 ms)",
-      "Enquiry (122 ms)",
-      "Last quote (21 ms)",
-      "Quote number (24 ms)",
-      "202: thanks (25 ms)",
-      "First read (38 ms)",
-      "Read the enquiry (1093 ms)",
-      "Anything to ask? (159 ms)",
-      "Clarifying question (198 ms)",
-      "Ask the customer (1 ms)",
-      "Second read (31 ms)",
-      "Read it again (139 ms)",
-      "Price book (10 ms)",
-      "Price it (54 ms)",
-      "Save the draft (17 ms)",
-      "Owner review x2 (92 ms)",
-      "Ask the owner x2 (1 ms)",
-      "Owner decided x2 (13 ms)",
-      "Apply the changes (35 ms)",
-      "Save version (14 ms)",
-      "Anything to send? (17 ms)",
-      "Quote document (37 ms)",
-      "Render the quote PDF (732 ms)",
-      "Quote email (17 ms)",
-      "Email the customer (23 ms)",
-      "Mark sent (90 ms)"
+      "POST /quote-request (1 ms)",
+      "Enquiry (40 ms)",
+      "Last quote (13 ms)",
+      "Quote number (23 ms)",
+      "Save the enquiry (72 ms)",
+      "202: thanks (4 ms)",
+      "First read (22 ms)",
+      "Read the enquiry (232 ms)",
+      "Anything to ask? (1 ms)",
+      "Clarifying question (28 ms)",
+      "Ask the customer (0 ms)",
+      "Second read (18 ms)",
+      "Read it again (155 ms)",
+      "Price book (11 ms)",
+      "Price it (22 ms)",
+      "Save the draft (72 ms)",
+      "Owner review x2 (49 ms)",
+      "Ask the owner x2 (0 ms)",
+      "Owner decided x2 (14 ms)",
+      "Apply the changes (36 ms)",
+      "Save version (18 ms)",
+      "Anything to send? (28 ms)",
+      "Quote document (26 ms)",
+      "Render the quote PDF (803 ms)",
+      "Quote email (46 ms)",
+      "Email the customer (30 ms)",
+      "Mark sent (124 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1001",
@@ -49,21 +50,21 @@
     }
   },
   {
-    "execution_id": "310",
+    "execution_id": "432",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:43.739Z",
-    "node_ms": 580,
+    "started": "2026-12-07T13:32:58.098Z",
+    "node_ms": 152,
     "path": [
-      "Called by the quote workflow (1 ms)",
-      "Input (11 ms)",
-      "Price book (57 ms)",
-      "Claude request (27 ms)",
-      "Ask Claude (220 ms)",
-      "Read the answer (63 ms)",
-      "AI call row (24 ms)",
-      "Log the call (168 ms)",
-      "Reading (9 ms)"
+      "Called by the quote workflow (0 ms)",
+      "Input (12 ms)",
+      "Price book (28 ms)",
+      "Claude request (17 ms)",
+      "Ask Claude (20 ms)",
+      "Read the answer (17 ms)",
+      "AI call row (9 ms)",
+      "Log the call (29 ms)",
+      "Reading (20 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1001",
@@ -84,21 +85,21 @@
     }
   },
   {
-    "execution_id": "311",
+    "execution_id": "433",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:45.979Z",
-    "node_ms": 101,
+    "started": "2026-12-07T13:32:58.630Z",
+    "node_ms": 116,
     "path": [
       "Called by the quote workflow (0 ms)",
-      "Input (14 ms)",
-      "Price book (18 ms)",
-      "Claude request (14 ms)",
-      "Ask Claude (21 ms)",
-      "Read the answer (9 ms)",
-      "AI call row (7 ms)",
-      "Log the call (12 ms)",
-      "Reading (6 ms)"
+      "Input (12 ms)",
+      "Price book (23 ms)",
+      "Claude request (16 ms)",
+      "Ask Claude (17 ms)",
+      "Read the answer (12 ms)",
+      "AI call row (8 ms)",
+      "Log the call (16 ms)",
+      "Reading (12 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1001",
@@ -118,32 +119,33 @@
     }
   },
   {
-    "execution_id": "312",
+    "execution_id": "434",
     "workflow": "Quote",
     "status": "success",
-    "started": "2026-12-07T13:13:47.964Z",
-    "node_ms": 634,
+    "started": "2026-12-07T13:33:00.771Z",
+    "node_ms": 658,
     "path": [
       "POST /inbound-email (0 ms)",
-      "Enquiry (14 ms)",
+      "Enquiry (30 ms)",
       "Last quote (12 ms)",
-      "Quote number (11 ms)",
+      "Quote number (13 ms)",
+      "Save the enquiry (22 ms)",
       "202: thanks (4 ms)",
-      "First read (9 ms)",
-      "Read the enquiry (183 ms)",
+      "First read (21 ms)",
+      "Read the enquiry (180 ms)",
       "Anything to ask? (1 ms)",
-      "Price book (9 ms)",
-      "Price it (23 ms)",
-      "Save the draft (48 ms)",
-      "Owner review (27 ms)",
+      "Price book (16 ms)",
+      "Price it (22 ms)",
+      "Save the draft (34 ms)",
+      "Owner review (25 ms)",
       "Ask the owner (0 ms)",
-      "Owner decided (6 ms)",
-      "Anything to send? (2 ms)",
+      "Owner decided (4 ms)",
+      "Anything to send? (3 ms)",
       "Quote document (19 ms)",
-      "Render the quote PDF (185 ms)",
-      "Quote email (21 ms)",
-      "Email the customer (18 ms)",
-      "Mark sent (42 ms)"
+      "Render the quote PDF (166 ms)",
+      "Quote email (20 ms)",
+      "Email the customer (19 ms)",
+      "Mark sent (47 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1002",
@@ -158,21 +160,21 @@
     }
   },
   {
-    "execution_id": "313",
+    "execution_id": "435",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:48.034Z",
-    "node_ms": 151,
+    "started": "2026-12-07T13:33:00.969Z",
+    "node_ms": 104,
     "path": [
       "Called by the quote workflow (0 ms)",
-      "Input (10 ms)",
-      "Price book (15 ms)",
-      "Claude request (27 ms)",
-      "Ask Claude (51 ms)",
-      "Read the answer (16 ms)",
-      "AI call row (11 ms)",
-      "Log the call (13 ms)",
-      "Reading (8 ms)"
+      "Input (9 ms)",
+      "Price book (18 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (22 ms)",
+      "Read the answer (15 ms)",
+      "AI call row (6 ms)",
+      "Log the call (16 ms)",
+      "Reading (7 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1002",
@@ -192,17 +194,17 @@
     }
   },
   {
-    "execution_id": "314",
+    "execution_id": "436",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:49.164Z",
-    "node_ms": 93,
+    "started": "2026-12-07T13:33:01.947Z",
+    "node_ms": 95,
     "path": [
       "POST /follow-ups (0 ms)",
-      "Clock (17 ms)",
-      "Sent quotes (23 ms)",
-      "Follow-up log (11 ms)",
-      "What is due (42 ms)"
+      "Clock (10 ms)",
+      "Sent quotes (39 ms)",
+      "Follow-up log (24 ms)",
+      "What is due (22 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-16",
@@ -210,32 +212,33 @@
     }
   },
   {
-    "execution_id": "315",
+    "execution_id": "437",
     "workflow": "Quote",
     "status": "success",
-    "started": "2026-12-07T13:13:49.355Z",
-    "node_ms": 847,
+    "started": "2026-12-07T13:33:02.147Z",
+    "node_ms": 919,
     "path": [
-      "POST /quote-request (0 ms)",
-      "Enquiry (23 ms)",
+      "POST /quote-request (1 ms)",
+      "Enquiry (16 ms)",
       "Last quote (58 ms)",
-      "Quote number (21 ms)",
-      "202: thanks (8 ms)",
-      "First read (55 ms)",
-      "Read the enquiry (302 ms)",
-      "Anything to ask? (2 ms)",
-      "Price book (25 ms)",
-      "Price it (40 ms)",
-      "Save the draft (32 ms)",
-      "Owner review (17 ms)",
+      "Quote number (11 ms)",
+      "Save the enquiry (50 ms)",
+      "202: thanks (7 ms)",
+      "First read (15 ms)",
+      "Read the enquiry (290 ms)",
+      "Anything to ask? (6 ms)",
+      "Price book (22 ms)",
+      "Price it (17 ms)",
+      "Save the draft (34 ms)",
+      "Owner review (21 ms)",
       "Ask the owner (0 ms)",
-      "Owner decided (5 ms)",
-      "Anything to send? (2 ms)",
-      "Quote document (20 ms)",
-      "Render the quote PDF (141 ms)",
-      "Quote email (16 ms)",
-      "Email the customer (21 ms)",
-      "Mark sent (59 ms)"
+      "Owner decided (8 ms)",
+      "Anything to send? (7 ms)",
+      "Quote document (45 ms)",
+      "Render the quote PDF (149 ms)",
+      "Quote email (13 ms)",
+      "Email the customer (15 ms)",
+      "Mark sent (134 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1003",
@@ -250,21 +253,21 @@
     }
   },
   {
-    "execution_id": "316",
+    "execution_id": "438",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:49.560Z",
-    "node_ms": 126,
+    "started": "2026-12-07T13:33:02.341Z",
+    "node_ms": 195,
     "path": [
-      "Called by the quote workflow (1 ms)",
-      "Input (10 ms)",
-      "Price book (15 ms)",
-      "Claude request (23 ms)",
-      "Ask Claude (40 ms)",
-      "Read the answer (9 ms)",
-      "AI call row (6 ms)",
-      "Log the call (13 ms)",
-      "Reading (9 ms)"
+      "Called by the quote workflow (0 ms)",
+      "Input (11 ms)",
+      "Price book (79 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (16 ms)",
+      "Read the answer (13 ms)",
+      "AI call row (7 ms)",
+      "Log the call (33 ms)",
+      "Reading (29 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1003",
@@ -287,17 +290,17 @@
     }
   },
   {
-    "execution_id": "317",
+    "execution_id": "439",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:50.799Z",
-    "node_ms": 41,
+    "started": "2026-12-07T13:33:03.464Z",
+    "node_ms": 123,
     "path": [
-      "POST /follow-ups (1 ms)",
-      "Clock (9 ms)",
-      "Sent quotes (16 ms)",
+      "POST /follow-ups (0 ms)",
+      "Clock (12 ms)",
+      "Sent quotes (93 ms)",
       "Follow-up log (5 ms)",
-      "What is due (10 ms)"
+      "What is due (13 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-17",
@@ -305,61 +308,66 @@
     }
   },
   {
-    "execution_id": "318",
+    "execution_id": "440",
     "workflow": "Quote",
     "status": "success",
-    "started": "2026-12-07T13:13:50.880Z",
-    "node_ms": 496,
+    "started": "2026-12-07T13:33:03.713Z",
+    "node_ms": 804,
     "path": [
       "POST /quote-request (0 ms)",
-      "Enquiry (19 ms)",
-      "Last quote (17 ms)",
-      "Quote number (12 ms)",
-      "202: thanks (4 ms)",
-      "First read (9 ms)",
-      "Read the enquiry (173 ms)",
-      "Anything to ask? (3 ms)",
-      "Price book (7 ms)",
-      "Price it (22 ms)",
-      "Save the draft (25 ms)",
-      "Owner review (14 ms)",
-      "Ask the owner (0 ms)",
-      "Owner decided (3 ms)",
-      "Anything to send? (2 ms)",
-      "Quote document (20 ms)",
-      "Render the quote PDF (115 ms)",
-      "Quote email (13 ms)",
-      "Email the customer (20 ms)",
-      "Mark sent (18 ms)"
+      "Enquiry (12 ms)",
+      "Last quote (32 ms)",
+      "Quote number (18 ms)",
+      "Save the enquiry (69 ms)",
+      "202: thanks (3 ms)",
+      "First read (45 ms)",
+      "Read the enquiry (304 ms)",
+      "Anything to ask? (1 ms)",
+      "Price book (15 ms)",
+      "Price it (15 ms)",
+      "Save the draft (20 ms)",
+      "Owner review x2 (56 ms)",
+      "Ask the owner x2 (2 ms)",
+      "Owner decided x2 (8 ms)",
+      "Apply the changes (17 ms)",
+      "Save version (14 ms)",
+      "Anything to send? (1 ms)",
+      "Quote document (12 ms)",
+      "Render the quote PDF (101 ms)",
+      "Quote email (11 ms)",
+      "Email the customer (11 ms)",
+      "Mark sent (37 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1004",
       "customer": "Tom Haverford",
       "source": "form",
       "owner": [
+        "Revise",
         "Send this quote"
       ],
       "totals": [
-        "v1 494.52"
+        "v1 494.52",
+        "v2 405.52"
       ]
     }
   },
   {
-    "execution_id": "319",
+    "execution_id": "441",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:50.985Z",
-    "node_ms": 117,
+    "started": "2026-12-07T13:33:04.054Z",
+    "node_ms": 118,
     "path": [
       "Called by the quote workflow (0 ms)",
-      "Input (7 ms)",
-      "Price book (8 ms)",
-      "Claude request (13 ms)",
-      "Ask Claude (24 ms)",
-      "Read the answer (15 ms)",
-      "AI call row (31 ms)",
-      "Log the call (8 ms)",
-      "Reading (11 ms)"
+      "Input (9 ms)",
+      "Price book (37 ms)",
+      "Claude request (27 ms)",
+      "Ask Claude (11 ms)",
+      "Read the answer (7 ms)",
+      "AI call row (4 ms)",
+      "Log the call (15 ms)",
+      "Reading (8 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1004",
@@ -379,18 +387,18 @@
     }
   },
   {
-    "execution_id": "320",
+    "execution_id": "442",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:51.698Z",
-    "node_ms": 131,
+    "started": "2026-12-07T13:33:05.056Z",
+    "node_ms": 113,
     "path": [
       "GET /quote-response (0 ms)",
-      "Check the link (11 ms)",
-      "Find the quote (22 ms)",
-      "Decide (45 ms)",
-      "What did they click? (51 ms)",
-      "Page: confirm or not valid (2 ms)"
+      "Check the link (19 ms)",
+      "Find the quote (59 ms)",
+      "Decide (22 ms)",
+      "What did they click? (10 ms)",
+      "Page: confirm or not valid (3 ms)"
     ],
     "outcome": {
       "outcome": "confirm",
@@ -398,21 +406,21 @@
     }
   },
   {
-    "execution_id": "321",
+    "execution_id": "443",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:51.895Z",
-    "node_ms": 117,
+    "started": "2026-12-07T13:33:05.269Z",
+    "node_ms": 166,
     "path": [
-      "POST /quote-response (1 ms)",
-      "Check the link (13 ms)",
-      "Find the quote (15 ms)",
-      "Decide (13 ms)",
+      "POST /quote-response (0 ms)",
+      "Check the link (26 ms)",
+      "Find the quote (51 ms)",
+      "Decide (10 ms)",
       "What did they click? (3 ms)",
-      "Mark accepted (27 ms)",
-      "Deposit (7 ms)",
-      "Record the deposit request (13 ms)",
-      "Tell the owner: accepted (20 ms)",
+      "Mark accepted (34 ms)",
+      "Deposit (6 ms)",
+      "Record the deposit request (10 ms)",
+      "Tell the owner: accepted (21 ms)",
       "Page: accepted (5 ms)"
     ],
     "outcome": {
@@ -421,20 +429,20 @@
     }
   },
   {
-    "execution_id": "322",
+    "execution_id": "444",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:52.076Z",
-    "node_ms": 65,
+    "started": "2026-12-07T13:33:05.490Z",
+    "node_ms": 73,
     "path": [
-      "POST /follow-ups (1 ms)",
-      "Clock (6 ms)",
-      "Sent quotes (16 ms)",
+      "POST /follow-ups (0 ms)",
+      "Clock (11 ms)",
+      "Sent quotes (17 ms)",
       "Follow-up log (5 ms)",
-      "What is due (9 ms)",
+      "What is due (12 ms)",
       "Send the follow-up (8 ms)",
-      "Log row (7 ms)",
-      "Log the follow-up (13 ms)"
+      "Log row (11 ms)",
+      "Log the follow-up (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-18",
@@ -444,31 +452,35 @@
     }
   },
   {
-    "execution_id": "323",
+    "execution_id": "445",
     "workflow": "Quote",
     "status": "success",
-    "started": "2026-12-07T13:13:52.174Z",
-    "node_ms": 416,
+    "started": "2026-12-07T13:33:05.600Z",
+    "node_ms": 629,
     "path": [
-      "POST /quote-request (0 ms)",
+      "POST /quote-request (1 ms)",
       "Enquiry (10 ms)",
-      "Last quote (7 ms)",
-      "Quote number (11 ms)",
-      "202: thanks (4 ms)",
-      "First read (13 ms)",
-      "Read the enquiry (99 ms)",
+      "Last quote (6 ms)",
+      "Quote number (7 ms)",
+      "Save the enquiry (8 ms)",
+      "202: thanks (3 ms)",
+      "First read (10 ms)",
+      "Read the enquiry (118 ms)",
       "Anything to ask? (2 ms)",
-      "Clarifying question (17 ms)",
+      "Clarifying question (10 ms)",
       "Ask the customer (0 ms)",
-      "Second read (14 ms)",
-      "Read it again (106 ms)",
-      "Price book (7 ms)",
-      "Price it (14 ms)",
-      "Save the draft (14 ms)",
-      "Owner review (28 ms)",
-      "Ask the owner (0 ms)",
-      "Owner decided (4 ms)",
-      "Mark declined (66 ms)"
+      "Second read (13 ms)",
+      "Read it again (241 ms)",
+      "Price book (33 ms)",
+      "Price it (25 ms)",
+      "Save the draft (34 ms)",
+      "Owner review (14 ms)",
+      "Ask the owner (1 ms)",
+      "Owner decided (3 ms)",
+      "Mark declined (63 ms)",
+      "Note for the customer? (11 ms)",
+      "Decline email (10 ms)",
+      "Email the customer: declined (6 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1005",
@@ -484,21 +496,21 @@
     }
   },
   {
-    "execution_id": "324",
+    "execution_id": "446",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:52.233Z",
-    "node_ms": 78,
+    "started": "2026-12-07T13:33:05.666Z",
+    "node_ms": 66,
     "path": [
-      "Called by the quote workflow (1 ms)",
-      "Input (7 ms)",
-      "Price book (16 ms)",
-      "Claude request (18 ms)",
+      "Called by the quote workflow (0 ms)",
+      "Input (6 ms)",
+      "Price book (13 ms)",
+      "Claude request (6 ms)",
       "Ask Claude (13 ms)",
       "Read the answer (7 ms)",
-      "AI call row (4 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "AI call row (5 ms)",
+      "Log the call (10 ms)",
+      "Reading (6 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1005",
@@ -519,21 +531,21 @@
     }
   },
   {
-    "execution_id": "325",
+    "execution_id": "447",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:52.540Z",
-    "node_ms": 69,
+    "started": "2026-12-07T13:33:05.995Z",
+    "node_ms": 129,
     "path": [
       "Called by the quote workflow (0 ms)",
-      "Input (6 ms)",
-      "Price book (11 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (11 ms)",
-      "Read the answer (6 ms)",
+      "Input (5 ms)",
+      "Price book (19 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (19 ms)",
+      "Read the answer (11 ms)",
       "AI call row (5 ms)",
-      "Log the call (18 ms)",
-      "Reading (4 ms)"
+      "Log the call (41 ms)",
+      "Reading (18 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1005",
@@ -550,16 +562,16 @@
     }
   },
   {
-    "execution_id": "326",
+    "execution_id": "448",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:53.040Z",
-    "node_ms": 35,
+    "started": "2026-12-07T13:33:06.801Z",
+    "node_ms": 37,
     "path": [
       "GET /quote-response (0 ms)",
-      "Check the link (6 ms)",
-      "Find the quote (17 ms)",
-      "Decide (9 ms)",
+      "Check the link (8 ms)",
+      "Find the quote (18 ms)",
+      "Decide (8 ms)",
       "What did they click? (2 ms)",
       "Page: confirm or not valid (1 ms)"
     ],
@@ -569,22 +581,22 @@
     }
   },
   {
-    "execution_id": "327",
+    "execution_id": "449",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:53.147Z",
-    "node_ms": 109,
+    "started": "2026-12-07T13:33:06.880Z",
+    "node_ms": 102,
     "path": [
       "POST /quote-response (0 ms)",
-      "Check the link (35 ms)",
-      "Find the quote (17 ms)",
-      "Decide (12 ms)",
+      "Check the link (8 ms)",
+      "Find the quote (43 ms)",
+      "Decide (11 ms)",
       "What did they click? (2 ms)",
-      "Mark accepted (20 ms)",
-      "Deposit (7 ms)",
+      "Mark accepted (14 ms)",
+      "Deposit (5 ms)",
       "Record the deposit request (8 ms)",
-      "Tell the owner: accepted (6 ms)",
-      "Page: accepted (2 ms)"
+      "Tell the owner: accepted (8 ms)",
+      "Page: accepted (3 ms)"
     ],
     "outcome": {
       "outcome": "accept",
@@ -592,17 +604,17 @@
     }
   },
   {
-    "execution_id": "328",
+    "execution_id": "450",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:53.320Z",
-    "node_ms": 49,
+    "started": "2026-12-07T13:33:07.061Z",
+    "node_ms": 34,
     "path": [
-      "POST /follow-ups (0 ms)",
-      "Clock (6 ms)",
-      "Sent quotes (29 ms)",
+      "POST /follow-ups (1 ms)",
+      "Clock (5 ms)",
+      "Sent quotes (15 ms)",
       "Follow-up log (4 ms)",
-      "What is due (10 ms)"
+      "What is due (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-19",
@@ -610,20 +622,60 @@
     }
   },
   {
-    "execution_id": "329",
+    "execution_id": "451",
+    "workflow": "Customer response",
+    "status": "success",
+    "started": "2026-12-07T13:33:07.119Z",
+    "node_ms": 32,
+    "path": [
+      "GET /quote-response (0 ms)",
+      "Check the link (10 ms)",
+      "Find the quote (12 ms)",
+      "Decide (7 ms)",
+      "What did they click? (2 ms)",
+      "Page: confirm or not valid (1 ms)"
+    ],
+    "outcome": {
+      "outcome": "confirm",
+      "quote_no": "Q-1002"
+    }
+  },
+  {
+    "execution_id": "452",
+    "workflow": "Customer response",
+    "status": "success",
+    "started": "2026-12-07T13:33:07.188Z",
+    "node_ms": 65,
+    "path": [
+      "POST /quote-response (0 ms)",
+      "Check the link (6 ms)",
+      "Find the quote (13 ms)",
+      "Decide (8 ms)",
+      "What did they click? (2 ms)",
+      "Mark question (15 ms)",
+      "Tell the owner: question (20 ms)",
+      "Page: question (1 ms)"
+    ],
+    "outcome": {
+      "outcome": "question",
+      "quote_no": "Q-1002"
+    }
+  },
+  {
+    "execution_id": "453",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:53.400Z",
-    "node_ms": 60,
+    "started": "2026-12-07T13:33:07.296Z",
+    "node_ms": 51,
     "path": [
       "POST /follow-ups (0 ms)",
       "Clock (7 ms)",
-      "Sent quotes (11 ms)",
-      "Follow-up log (5 ms)",
-      "What is due (10 ms)",
-      "Send the follow-up (9 ms)",
-      "Log row (8 ms)",
-      "Log the follow-up (10 ms)"
+      "Sent quotes (13 ms)",
+      "Follow-up log (3 ms)",
+      "What is due (8 ms)",
+      "Send the follow-up (8 ms)",
+      "Log row (5 ms)",
+      "Log the follow-up (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-20",
@@ -633,32 +685,33 @@
     }
   },
   {
-    "execution_id": "330",
+    "execution_id": "454",
     "workflow": "Quote",
     "status": "success",
-    "started": "2026-12-07T13:13:53.508Z",
-    "node_ms": 523,
+    "started": "2026-12-07T13:33:07.378Z",
+    "node_ms": 331,
     "path": [
       "POST /inbound-email (0 ms)",
-      "Enquiry (10 ms)",
-      "Last quote (13 ms)",
-      "Quote number (8 ms)",
-      "202: thanks (4 ms)",
-      "First read (12 ms)",
-      "Read the enquiry (146 ms)",
+      "Enquiry (14 ms)",
+      "Last quote (7 ms)",
+      "Quote number (9 ms)",
+      "Save the enquiry (9 ms)",
+      "202: thanks (3 ms)",
+      "First read (7 ms)",
+      "Read the enquiry (81 ms)",
       "Anything to ask? (1 ms)",
-      "Price book (9 ms)",
-      "Price it (18 ms)",
-      "Save the draft (18 ms)",
-      "Owner review (17 ms)",
+      "Price book (5 ms)",
+      "Price it (13 ms)",
+      "Save the draft (8 ms)",
+      "Owner review (9 ms)",
       "Ask the owner (0 ms)",
-      "Owner decided (5 ms)",
-      "Anything to send? (2 ms)",
-      "Quote document (19 ms)",
-      "Render the quote PDF (142 ms)",
-      "Quote email (16 ms)",
-      "Email the customer (28 ms)",
-      "Mark sent (55 ms)"
+      "Owner decided (3 ms)",
+      "Anything to send? (1 ms)",
+      "Quote document (12 ms)",
+      "Render the quote PDF (108 ms)",
+      "Quote email (15 ms)",
+      "Email the customer (10 ms)",
+      "Mark sent (16 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1006",
@@ -673,21 +726,21 @@
     }
   },
   {
-    "execution_id": "331",
+    "execution_id": "455",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:53.578Z",
-    "node_ms": 112,
+    "started": "2026-12-07T13:33:07.440Z",
+    "node_ms": 59,
     "path": [
-      "Called by the quote workflow (0 ms)",
-      "Input (8 ms)",
-      "Price book (9 ms)",
-      "Claude request (9 ms)",
-      "Ask Claude (53 ms)",
-      "Read the answer (8 ms)",
-      "AI call row (7 ms)",
-      "Log the call (12 ms)",
-      "Reading (6 ms)"
+      "Called by the quote workflow (1 ms)",
+      "Input (6 ms)",
+      "Price book (10 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (12 ms)",
+      "Read the answer (7 ms)",
+      "AI call row (5 ms)",
+      "Log the call (8 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "Q-1006",
@@ -706,18 +759,18 @@
     }
   },
   {
-    "execution_id": "332",
+    "execution_id": "456",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:54.507Z",
-    "node_ms": 58,
+    "started": "2026-12-07T13:33:07.943Z",
+    "node_ms": 34,
     "path": [
       "GET /quote-response (0 ms)",
-      "Check the link (8 ms)",
-      "Find the quote (37 ms)",
+      "Check the link (7 ms)",
+      "Find the quote (16 ms)",
       "Decide (8 ms)",
-      "What did they click? (3 ms)",
-      "Page: confirm or not valid (2 ms)"
+      "What did they click? (2 ms)",
+      "Page: confirm or not valid (1 ms)"
     ],
     "outcome": {
       "outcome": "confirm",
@@ -725,22 +778,22 @@
     }
   },
   {
-    "execution_id": "333",
+    "execution_id": "457",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:54.598Z",
-    "node_ms": 87,
+    "started": "2026-12-07T13:33:08.014Z",
+    "node_ms": 75,
     "path": [
       "POST /quote-response (0 ms)",
-      "Check the link (13 ms)",
+      "Check the link (6 ms)",
       "Find the quote (19 ms)",
       "Decide (10 ms)",
       "What did they click? (2 ms)",
-      "Mark accepted (17 ms)",
-      "Deposit (6 ms)",
-      "Record the deposit request (12 ms)",
-      "Tell the owner: accepted (7 ms)",
-      "Page: accepted (1 ms)"
+      "Mark accepted (19 ms)",
+      "Deposit (5 ms)",
+      "Record the deposit request (7 ms)",
+      "Tell the owner: accepted (5 ms)",
+      "Page: accepted (2 ms)"
     ],
     "outcome": {
       "outcome": "accept",
@@ -748,15 +801,15 @@
     }
   },
   {
-    "execution_id": "334",
+    "execution_id": "458",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:54.733Z",
-    "node_ms": 36,
+    "started": "2026-12-07T13:33:08.290Z",
+    "node_ms": 41,
     "path": [
       "GET /quote-response (0 ms)",
       "Check the link (10 ms)",
-      "Find the quote (15 ms)",
+      "Find the quote (20 ms)",
       "Decide (8 ms)",
       "What did they click? (2 ms)",
       "Page: confirm or not valid (1 ms)"
@@ -767,21 +820,21 @@
     }
   },
   {
-    "execution_id": "335",
+    "execution_id": "459",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:54.790Z",
-    "node_ms": 68,
+    "started": "2026-12-07T13:33:08.365Z",
+    "node_ms": 67,
     "path": [
-      "POST /quote-response (1 ms)",
-      "Check the link (8 ms)",
-      "Find the quote (16 ms)",
+      "POST /quote-response (0 ms)",
+      "Check the link (10 ms)",
+      "Find the quote (12 ms)",
       "Decide (8 ms)",
       "What did they click? (2 ms)",
-      "Mark accepted (13 ms)",
+      "Mark accepted (16 ms)",
       "Deposit (5 ms)",
       "Record the deposit request (7 ms)",
-      "Tell the owner: accepted (7 ms)",
+      "Tell the owner: accepted (6 ms)",
       "Page: accepted (1 ms)"
     ],
     "outcome": {
@@ -790,38 +843,33 @@
     }
   },
   {
-    "execution_id": "336",
+    "execution_id": "460",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:54.906Z",
-    "node_ms": 56,
-    "path": [
-      "POST /follow-ups (0 ms)",
-      "Clock (6 ms)",
-      "Sent quotes (13 ms)",
-      "Follow-up log (4 ms)",
-      "What is due (11 ms)",
-      "Send the follow-up (7 ms)",
-      "Log row (6 ms)",
-      "Log the follow-up (9 ms)"
-    ],
-    "outcome": {
-      "as_of": "2026-11-21",
-      "sent": [
-        "Still need that plumbing work? Quote Q-1002"
-      ]
-    }
-  },
-  {
-    "execution_id": "337",
-    "workflow": "Follow-ups",
-    "status": "success",
-    "started": "2026-12-07T13:13:54.991Z",
-    "node_ms": 30,
+    "started": "2026-12-07T13:33:08.476Z",
+    "node_ms": 34,
     "path": [
       "POST /follow-ups (0 ms)",
       "Clock (5 ms)",
-      "Sent quotes (15 ms)",
+      "Sent quotes (16 ms)",
+      "Follow-up log (6 ms)",
+      "What is due (7 ms)"
+    ],
+    "outcome": {
+      "as_of": "2026-11-21",
+      "sent": []
+    }
+  },
+  {
+    "execution_id": "461",
+    "workflow": "Follow-ups",
+    "status": "success",
+    "started": "2026-12-07T13:33:08.546Z",
+    "node_ms": 32,
+    "path": [
+      "POST /follow-ups (0 ms)",
+      "Clock (8 ms)",
+      "Sent quotes (14 ms)",
       "Follow-up log (3 ms)",
       "What is due (7 ms)"
     ],
@@ -831,16 +879,16 @@
     }
   },
   {
-    "execution_id": "338",
+    "execution_id": "462",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:55.051Z",
-    "node_ms": 31,
+    "started": "2026-12-07T13:33:08.609Z",
+    "node_ms": 33,
     "path": [
       "POST /follow-ups (0 ms)",
-      "Clock (7 ms)",
+      "Clock (8 ms)",
       "Sent quotes (14 ms)",
-      "Follow-up log (3 ms)",
+      "Follow-up log (4 ms)",
       "What is due (7 ms)"
     ],
     "outcome": {
@@ -849,17 +897,17 @@
     }
   },
   {
-    "execution_id": "339",
+    "execution_id": "463",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:55.115Z",
-    "node_ms": 30,
+    "started": "2026-12-07T13:33:08.673Z",
+    "node_ms": 33,
     "path": [
-      "POST /follow-ups (1 ms)",
-      "Clock (7 ms)",
-      "Sent quotes (9 ms)",
-      "Follow-up log (4 ms)",
-      "What is due (9 ms)"
+      "POST /follow-ups (0 ms)",
+      "Clock (5 ms)",
+      "Sent quotes (16 ms)",
+      "Follow-up log (5 ms)",
+      "What is due (7 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-24",
@@ -867,17 +915,17 @@
     }
   },
   {
-    "execution_id": "340",
+    "execution_id": "464",
     "workflow": "Follow-ups",
     "status": "success",
-    "started": "2026-12-07T13:13:55.169Z",
-    "node_ms": 41,
+    "started": "2026-12-07T13:33:08.736Z",
+    "node_ms": 28,
     "path": [
       "POST /follow-ups (0 ms)",
       "Clock (7 ms)",
-      "Sent quotes (12 ms)",
-      "Follow-up log (5 ms)",
-      "What is due (17 ms)"
+      "Sent quotes (8 ms)",
+      "Follow-up log (4 ms)",
+      "What is due (9 ms)"
     ],
     "outcome": {
       "as_of": "2026-11-25",
@@ -885,17 +933,17 @@
     }
   },
   {
-    "execution_id": "341",
+    "execution_id": "465",
     "workflow": "Customer response",
     "status": "success",
-    "started": "2026-12-07T13:13:55.237Z",
-    "node_ms": 32,
+    "started": "2026-12-07T13:33:08.791Z",
+    "node_ms": 36,
     "path": [
       "GET /quote-response (1 ms)",
-      "Check the link (8 ms)",
-      "Find the quote (12 ms)",
-      "Decide (8 ms)",
-      "What did they click? (2 ms)",
+      "Check the link (9 ms)",
+      "Find the quote (13 ms)",
+      "Decide (9 ms)",
+      "What did they click? (3 ms)",
       "Page: confirm or not valid (1 ms)"
     ],
     "outcome": {
@@ -903,21 +951,21 @@
     }
   },
   {
-    "execution_id": "342",
+    "execution_id": "466",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:55.646Z",
-    "node_ms": 302,
+    "started": "2026-12-07T13:33:09.051Z",
+    "node_ms": 48,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (18 ms)",
-      "Price book (11 ms)",
-      "Claude request (12 ms)",
-      "Ask Claude (20 ms)",
-      "Read the answer (7 ms)",
-      "AI call row (17 ms)",
-      "Log the call (208 ms)",
-      "Reading (9 ms)"
+      "Input (4 ms)",
+      "Price book (9 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (9 ms)",
+      "Read the answer (4 ms)",
+      "AI call row (4 ms)",
+      "Log the call (7 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E01",
@@ -936,21 +984,21 @@
     }
   },
   {
-    "execution_id": "343",
+    "execution_id": "467",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:56.043Z",
-    "node_ms": 104,
+    "started": "2026-12-07T13:33:09.131Z",
+    "node_ms": 52,
     "path": [
-      "POST /quote-extract (1 ms)",
-      "Input (9 ms)",
-      "Price book (19 ms)",
-      "Claude request (19 ms)",
-      "Ask Claude (18 ms)",
-      "Read the answer (11 ms)",
-      "AI call row (8 ms)",
-      "Log the call (12 ms)",
-      "Reading (7 ms)"
+      "POST /quote-extract (0 ms)",
+      "Input (5 ms)",
+      "Price book (5 ms)",
+      "Claude request (4 ms)",
+      "Ask Claude (14 ms)",
+      "Read the answer (8 ms)",
+      "AI call row (4 ms)",
+      "Log the call (8 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E02",
@@ -969,21 +1017,21 @@
     }
   },
   {
-    "execution_id": "344",
+    "execution_id": "468",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:56.260Z",
-    "node_ms": 67,
+    "started": "2026-12-07T13:33:09.231Z",
+    "node_ms": 51,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (13 ms)",
-      "Price book (9 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (13 ms)",
-      "Read the answer (6 ms)",
-      "AI call row (4 ms)",
-      "Log the call (10 ms)",
-      "Reading (5 ms)"
+      "Input (6 ms)",
+      "Price book (10 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (10 ms)",
+      "Read the answer (5 ms)",
+      "AI call row (3 ms)",
+      "Log the call (7 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E03",
@@ -1002,21 +1050,21 @@
     }
   },
   {
-    "execution_id": "345",
+    "execution_id": "469",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:56.471Z",
-    "node_ms": 1968,
+    "started": "2026-12-07T13:33:09.313Z",
+    "node_ms": 54,
     "path": [
-      "POST /quote-extract (0 ms)",
-      "Input (8 ms)",
-      "Price book (16 ms)",
-      "Claude request (10 ms)",
-      "Ask Claude (1888 ms)",
-      "Read the answer (12 ms)",
-      "AI call row (7 ms)",
-      "Log the call (21 ms)",
-      "Reading (6 ms)"
+      "POST /quote-extract (1 ms)",
+      "Input (7 ms)",
+      "Price book (10 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (9 ms)",
+      "Read the answer (5 ms)",
+      "AI call row (3 ms)",
+      "Log the call (8 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E04",
@@ -1035,21 +1083,21 @@
     }
   },
   {
-    "execution_id": "346",
+    "execution_id": "470",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:58.518Z",
-    "node_ms": 127,
+    "started": "2026-12-07T13:33:09.400Z",
+    "node_ms": 64,
     "path": [
-      "POST /quote-extract (1 ms)",
-      "Input (7 ms)",
-      "Price book (17 ms)",
-      "Claude request (10 ms)",
-      "Ask Claude (14 ms)",
-      "Read the answer (7 ms)",
-      "AI call row (9 ms)",
-      "Log the call (51 ms)",
-      "Reading (11 ms)"
+      "POST /quote-extract (0 ms)",
+      "Input (5 ms)",
+      "Price book (22 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (10 ms)",
+      "Read the answer (5 ms)",
+      "AI call row (4 ms)",
+      "Log the call (7 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E05",
@@ -1069,21 +1117,21 @@
     }
   },
   {
-    "execution_id": "347",
+    "execution_id": "471",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:58.690Z",
-    "node_ms": 65,
+    "started": "2026-12-07T13:33:09.494Z",
+    "node_ms": 57,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (6 ms)",
-      "Price book (12 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (14 ms)",
-      "Read the answer (7 ms)",
+      "Input (5 ms)",
+      "Price book (14 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (9 ms)",
+      "Read the answer (6 ms)",
       "AI call row (4 ms)",
-      "Log the call (9 ms)",
-      "Reading (5 ms)"
+      "Log the call (8 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E06",
@@ -1102,21 +1150,21 @@
     }
   },
   {
-    "execution_id": "348",
+    "execution_id": "472",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:13:58.806Z",
-    "node_ms": 1768,
+    "started": "2026-12-07T13:33:09.585Z",
+    "node_ms": 53,
     "path": [
       "POST /quote-extract (1 ms)",
-      "Input (11 ms)",
-      "Price book (11 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (1695 ms)",
-      "Read the answer (15 ms)",
-      "AI call row (8 ms)",
-      "Log the call (13 ms)",
-      "Reading (7 ms)"
+      "Input (5 ms)",
+      "Price book (9 ms)",
+      "Claude request (5 ms)",
+      "Ask Claude (11 ms)",
+      "Read the answer (6 ms)",
+      "AI call row (4 ms)",
+      "Log the call (8 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E07",
@@ -1135,21 +1183,21 @@
     }
   },
   {
-    "execution_id": "349",
+    "execution_id": "473",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:00.888Z",
-    "node_ms": 616,
+    "started": "2026-12-07T13:33:09.668Z",
+    "node_ms": 66,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (7 ms)",
-      "Price book (205 ms)",
-      "Claude request (87 ms)",
-      "Ask Claude (141 ms)",
-      "Read the answer (119 ms)",
-      "AI call row (17 ms)",
-      "Log the call (36 ms)",
-      "Reading (4 ms)"
+      "Input (5 ms)",
+      "Price book (10 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (15 ms)",
+      "Read the answer (5 ms)",
+      "AI call row (4 ms)",
+      "Log the call (15 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E08",
@@ -1168,21 +1216,21 @@
     }
   },
   {
-    "execution_id": "350",
+    "execution_id": "474",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:01.561Z",
-    "node_ms": 98,
+    "started": "2026-12-07T13:33:09.767Z",
+    "node_ms": 114,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (7 ms)",
-      "Price book (9 ms)",
-      "Claude request (16 ms)",
-      "Ask Claude (22 ms)",
-      "Read the answer (9 ms)",
-      "AI call row (13 ms)",
-      "Log the call (12 ms)",
-      "Reading (10 ms)"
+      "Input (5 ms)",
+      "Price book (41 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (10 ms)",
+      "Read the answer (6 ms)",
+      "AI call row (4 ms)",
+      "Log the call (33 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E09",
@@ -1202,21 +1250,21 @@
     }
   },
   {
-    "execution_id": "351",
+    "execution_id": "475",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:01.724Z",
-    "node_ms": 143,
+    "started": "2026-12-07T13:33:09.920Z",
+    "node_ms": 50,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (32 ms)",
-      "Price book (26 ms)",
-      "Claude request (28 ms)",
-      "Ask Claude (22 ms)",
-      "Read the answer (9 ms)",
-      "AI call row (8 ms)",
-      "Log the call (12 ms)",
-      "Reading (6 ms)"
+      "Input (4 ms)",
+      "Price book (6 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (12 ms)",
+      "Read the answer (6 ms)",
+      "AI call row (4 ms)",
+      "Log the call (8 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E10",
@@ -1235,21 +1283,21 @@
     }
   },
   {
-    "execution_id": "352",
+    "execution_id": "476",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:01.939Z",
-    "node_ms": 54,
+    "started": "2026-12-07T13:33:10.014Z",
+    "node_ms": 53,
     "path": [
       "POST /quote-extract (0 ms)",
       "Input (6 ms)",
-      "Price book (9 ms)",
+      "Price book (10 ms)",
       "Claude request (6 ms)",
-      "Ask Claude (10 ms)",
-      "Read the answer (5 ms)",
-      "AI call row (4 ms)",
-      "Log the call (9 ms)",
-      "Reading (5 ms)"
+      "Ask Claude (13 ms)",
+      "Read the answer (4 ms)",
+      "AI call row (3 ms)",
+      "Log the call (8 ms)",
+      "Reading (3 ms)"
     ],
     "outcome": {
       "quote_no": "E11",
@@ -1270,21 +1318,21 @@
     }
   },
   {
-    "execution_id": "353",
+    "execution_id": "477",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:02.030Z",
-    "node_ms": 56,
+    "started": "2026-12-07T13:33:10.095Z",
+    "node_ms": 46,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (9 ms)",
-      "Price book (10 ms)",
-      "Claude request (6 ms)",
+      "Input (4 ms)",
+      "Price book (6 ms)",
+      "Claude request (5 ms)",
       "Ask Claude (10 ms)",
       "Read the answer (5 ms)",
       "AI call row (5 ms)",
-      "Log the call (7 ms)",
-      "Reading (4 ms)"
+      "Log the call (8 ms)",
+      "Reading (3 ms)"
     ],
     "outcome": {
       "quote_no": "E12",
@@ -1305,21 +1353,21 @@
     }
   },
   {
-    "execution_id": "354",
+    "execution_id": "478",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:02.119Z",
-    "node_ms": 2007,
+    "started": "2026-12-07T13:33:10.179Z",
+    "node_ms": 60,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (5 ms)",
-      "Price book (7 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (1960 ms)",
-      "Read the answer (8 ms)",
-      "AI call row (4 ms)",
+      "Input (6 ms)",
+      "Price book (11 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (10 ms)",
+      "Read the answer (4 ms)",
+      "AI call row (3 ms)",
       "Log the call (11 ms)",
-      "Reading (5 ms)"
+      "Reading (9 ms)"
     ],
     "outcome": {
       "quote_no": "E13",
@@ -1339,21 +1387,21 @@
     }
   },
   {
-    "execution_id": "355",
+    "execution_id": "479",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:04.171Z",
-    "node_ms": 49,
+    "started": "2026-12-07T13:33:10.272Z",
+    "node_ms": 51,
     "path": [
       "POST /quote-extract (0 ms)",
       "Input (7 ms)",
-      "Price book (6 ms)",
+      "Price book (10 ms)",
       "Claude request (5 ms)",
-      "Ask Claude (10 ms)",
-      "Read the answer (6 ms)",
+      "Ask Claude (9 ms)",
+      "Read the answer (5 ms)",
       "AI call row (3 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "Log the call (9 ms)",
+      "Reading (3 ms)"
     ],
     "outcome": {
       "quote_no": "E14",
@@ -1373,21 +1421,21 @@
     }
   },
   {
-    "execution_id": "356",
+    "execution_id": "480",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:04.273Z",
-    "node_ms": 68,
+    "started": "2026-12-07T13:33:10.352Z",
+    "node_ms": 45,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (8 ms)",
-      "Price book (10 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (11 ms)",
-      "Read the answer (6 ms)",
-      "AI call row (5 ms)",
-      "Log the call (16 ms)",
-      "Reading (5 ms)"
+      "Input (3 ms)",
+      "Price book (8 ms)",
+      "Claude request (6 ms)",
+      "Ask Claude (9 ms)",
+      "Read the answer (4 ms)",
+      "AI call row (3 ms)",
+      "Log the call (8 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E15",
@@ -1409,21 +1457,21 @@
     }
   },
   {
-    "execution_id": "357",
+    "execution_id": "481",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:04.378Z",
-    "node_ms": 81,
+    "started": "2026-12-07T13:33:10.427Z",
+    "node_ms": 53,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (5 ms)",
-      "Price book (9 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (38 ms)",
-      "Read the answer (5 ms)",
+      "Input (6 ms)",
+      "Price book (6 ms)",
+      "Claude request (5 ms)",
+      "Ask Claude (10 ms)",
+      "Read the answer (9 ms)",
       "AI call row (4 ms)",
-      "Log the call (8 ms)",
-      "Reading (5 ms)"
+      "Log the call (9 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E16",
@@ -1444,21 +1492,21 @@
     }
   },
   {
-    "execution_id": "358",
+    "execution_id": "482",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:04.493Z",
-    "node_ms": 53,
+    "started": "2026-12-07T13:33:10.521Z",
+    "node_ms": 76,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (4 ms)",
-      "Price book (12 ms)",
+      "Input (8 ms)",
+      "Price book (15 ms)",
       "Claude request (6 ms)",
-      "Ask Claude (10 ms)",
+      "Ask Claude (12 ms)",
       "Read the answer (5 ms)",
-      "AI call row (4 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "AI call row (10 ms)",
+      "Log the call (13 ms)",
+      "Reading (7 ms)"
     ],
     "outcome": {
       "quote_no": "E17",
@@ -1479,21 +1527,21 @@
     }
   },
   {
-    "execution_id": "359",
+    "execution_id": "483",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:04.579Z",
-    "node_ms": 2031,
+    "started": "2026-12-07T13:33:10.635Z",
+    "node_ms": 75,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (15 ms)",
-      "Price book (6 ms)",
+      "Input (7 ms)",
+      "Price book (13 ms)",
       "Claude request (6 ms)",
-      "Ask Claude (1978 ms)",
-      "Read the answer (8 ms)",
-      "AI call row (5 ms)",
-      "Log the call (9 ms)",
-      "Reading (4 ms)"
+      "Ask Claude (10 ms)",
+      "Read the answer (10 ms)",
+      "AI call row (8 ms)",
+      "Log the call (14 ms)",
+      "Reading (7 ms)"
     ],
     "outcome": {
       "quote_no": "E17",
@@ -1513,21 +1561,21 @@
     }
   },
   {
-    "execution_id": "360",
+    "execution_id": "484",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:06.646Z",
-    "node_ms": 54,
+    "started": "2026-12-07T13:33:10.769Z",
+    "node_ms": 162,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (6 ms)",
-      "Price book (8 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (11 ms)",
-      "Read the answer (4 ms)",
-      "AI call row (5 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "Input (38 ms)",
+      "Price book (26 ms)",
+      "Claude request (21 ms)",
+      "Ask Claude (26 ms)",
+      "Read the answer (16 ms)",
+      "AI call row (11 ms)",
+      "Log the call (19 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E18",
@@ -1547,21 +1595,21 @@
     }
   },
   {
-    "execution_id": "361",
+    "execution_id": "485",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:06.730Z",
-    "node_ms": 1197,
+    "started": "2026-12-07T13:33:10.989Z",
+    "node_ms": 80,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (7 ms)",
-      "Price book (9 ms)",
-      "Claude request (11 ms)",
-      "Ask Claude (1144 ms)",
+      "Input (8 ms)",
+      "Price book (11 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (14 ms)",
       "Read the answer (7 ms)",
-      "AI call row (4 ms)",
-      "Log the call (10 ms)",
-      "Reading (5 ms)"
+      "AI call row (7 ms)",
+      "Log the call (18 ms)",
+      "Reading (8 ms)"
     ],
     "outcome": {
       "quote_no": "E18",
@@ -1581,21 +1629,21 @@
     }
   },
   {
-    "execution_id": "362",
+    "execution_id": "486",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:07.975Z",
-    "node_ms": 58,
+    "started": "2026-12-07T13:33:11.125Z",
+    "node_ms": 74,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (9 ms)",
-      "Price book (8 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (11 ms)",
-      "Read the answer (5 ms)",
-      "AI call row (5 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "Input (6 ms)",
+      "Price book (16 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (12 ms)",
+      "Read the answer (8 ms)",
+      "AI call row (4 ms)",
+      "Log the call (16 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E19",
@@ -1616,21 +1664,21 @@
     }
   },
   {
-    "execution_id": "363",
+    "execution_id": "487",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:08.071Z",
-    "node_ms": 1252,
+    "started": "2026-12-07T13:33:11.260Z",
+    "node_ms": 118,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (5 ms)",
-      "Price book (14 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (1172 ms)",
-      "Read the answer (21 ms)",
-      "AI call row (9 ms)",
-      "Log the call (17 ms)",
-      "Reading (7 ms)"
+      "Input (4 ms)",
+      "Price book (20 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (14 ms)",
+      "Read the answer (11 ms)",
+      "AI call row (12 ms)",
+      "Log the call (36 ms)",
+      "Reading (10 ms)"
     ],
     "outcome": {
       "quote_no": "E19",
@@ -1650,21 +1698,21 @@
     }
   },
   {
-    "execution_id": "364",
+    "execution_id": "488",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:09.383Z",
-    "node_ms": 77,
+    "started": "2026-12-07T13:33:11.453Z",
+    "node_ms": 149,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (9 ms)",
-      "Price book (12 ms)",
-      "Claude request (7 ms)",
+      "Input (14 ms)",
+      "Price book (64 ms)",
+      "Claude request (12 ms)",
       "Ask Claude (16 ms)",
-      "Read the answer (6 ms)",
-      "AI call row (4 ms)",
-      "Log the call (17 ms)",
-      "Reading (6 ms)"
+      "Read the answer (7 ms)",
+      "AI call row (8 ms)",
+      "Log the call (24 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E20",
@@ -1685,21 +1733,21 @@
     }
   },
   {
-    "execution_id": "365",
+    "execution_id": "489",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:09.518Z",
-    "node_ms": 1918,
+    "started": "2026-12-07T13:33:11.670Z",
+    "node_ms": 111,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (65 ms)",
-      "Price book (27 ms)",
-      "Claude request (31 ms)",
-      "Ask Claude (1750 ms)",
-      "Read the answer (11 ms)",
-      "AI call row (8 ms)",
-      "Log the call (20 ms)",
-      "Reading (6 ms)"
+      "Input (4 ms)",
+      "Price book (36 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (14 ms)",
+      "Read the answer (10 ms)",
+      "AI call row (4 ms)",
+      "Log the call (22 ms)",
+      "Reading (10 ms)"
     ],
     "outcome": {
       "quote_no": "E20",
@@ -1719,21 +1767,21 @@
     }
   },
   {
-    "execution_id": "366",
+    "execution_id": "490",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:11.595Z",
-    "node_ms": 84,
+    "started": "2026-12-07T13:33:11.843Z",
+    "node_ms": 100,
     "path": [
-      "POST /quote-extract (0 ms)",
-      "Input (8 ms)",
-      "Price book (18 ms)",
-      "Claude request (13 ms)",
-      "Ask Claude (17 ms)",
-      "Read the answer (6 ms)",
-      "AI call row (5 ms)",
-      "Log the call (11 ms)",
-      "Reading (6 ms)"
+      "POST /quote-extract (1 ms)",
+      "Input (6 ms)",
+      "Price book (24 ms)",
+      "Claude request (8 ms)",
+      "Ask Claude (16 ms)",
+      "Read the answer (8 ms)",
+      "AI call row (12 ms)",
+      "Log the call (20 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E21",
@@ -1752,20 +1800,20 @@
     }
   },
   {
-    "execution_id": "367",
+    "execution_id": "491",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:11.724Z",
-    "node_ms": 2124,
+    "started": "2026-12-07T13:33:12.003Z",
+    "node_ms": 67,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (7 ms)",
-      "Price book (10 ms)",
+      "Input (6 ms)",
+      "Price book (18 ms)",
       "Claude request (7 ms)",
-      "Ask Claude (2070 ms)",
-      "Read the answer (8 ms)",
-      "AI call row (4 ms)",
-      "Log the call (12 ms)",
+      "Ask Claude (12 ms)",
+      "Read the answer (4 ms)",
+      "AI call row (3 ms)",
+      "Log the call (11 ms)",
       "Reading (6 ms)"
     ],
     "outcome": {
@@ -1786,21 +1834,21 @@
     }
   },
   {
-    "execution_id": "368",
+    "execution_id": "492",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:13.891Z",
-    "node_ms": 98,
+    "started": "2026-12-07T13:33:12.124Z",
+    "node_ms": 71,
     "path": [
-      "POST /quote-extract (0 ms)",
-      "Input (6 ms)",
-      "Price book (41 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (15 ms)",
+      "POST /quote-extract (1 ms)",
+      "Input (5 ms)",
+      "Price book (15 ms)",
+      "Claude request (10 ms)",
+      "Ask Claude (10 ms)",
       "Read the answer (6 ms)",
-      "AI call row (5 ms)",
-      "Log the call (13 ms)",
-      "Reading (4 ms)"
+      "AI call row (6 ms)",
+      "Log the call (12 ms)",
+      "Reading (6 ms)"
     ],
     "outcome": {
       "quote_no": "E22",
@@ -1821,21 +1869,21 @@
     }
   },
   {
-    "execution_id": "369",
+    "execution_id": "493",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:14.037Z",
-    "node_ms": 1370,
+    "started": "2026-12-07T13:33:12.242Z",
+    "node_ms": 87,
     "path": [
       "POST /quote-extract (0 ms)",
       "Input (5 ms)",
-      "Price book (12 ms)",
-      "Claude request (6 ms)",
-      "Ask Claude (1320 ms)",
-      "Read the answer (6 ms)",
-      "AI call row (4 ms)",
-      "Log the call (12 ms)",
-      "Reading (5 ms)"
+      "Price book (11 ms)",
+      "Claude request (10 ms)",
+      "Ask Claude (26 ms)",
+      "Read the answer (8 ms)",
+      "AI call row (5 ms)",
+      "Log the call (16 ms)",
+      "Reading (6 ms)"
     ],
     "outcome": {
       "quote_no": "E22",
@@ -1857,21 +1905,21 @@
     }
   },
   {
-    "execution_id": "370",
+    "execution_id": "494",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:15.447Z",
-    "node_ms": 72,
+    "started": "2026-12-07T13:33:12.374Z",
+    "node_ms": 107,
     "path": [
-      "POST /quote-extract (1 ms)",
-      "Input (9 ms)",
-      "Price book (12 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (13 ms)",
-      "Read the answer (6 ms)",
-      "AI call row (6 ms)",
-      "Log the call (12 ms)",
-      "Reading (5 ms)"
+      "POST /quote-extract (0 ms)",
+      "Input (8 ms)",
+      "Price book (17 ms)",
+      "Claude request (12 ms)",
+      "Ask Claude (20 ms)",
+      "Read the answer (11 ms)",
+      "AI call row (11 ms)",
+      "Log the call (20 ms)",
+      "Reading (8 ms)"
     ],
     "outcome": {
       "quote_no": "E23",
@@ -1890,21 +1938,21 @@
     }
   },
   {
-    "execution_id": "371",
+    "execution_id": "495",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:15.609Z",
-    "node_ms": 955,
+    "started": "2026-12-07T13:33:12.542Z",
+    "node_ms": 71,
     "path": [
-      "POST /quote-extract (0 ms)",
-      "Input (7 ms)",
-      "Price book (24 ms)",
-      "Claude request (8 ms)",
-      "Ask Claude (890 ms)",
-      "Read the answer (7 ms)",
+      "POST /quote-extract (1 ms)",
+      "Input (11 ms)",
+      "Price book (14 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (9 ms)",
+      "Read the answer (8 ms)",
       "AI call row (4 ms)",
-      "Log the call (9 ms)",
-      "Reading (6 ms)"
+      "Log the call (13 ms)",
+      "Reading (4 ms)"
     ],
     "outcome": {
       "quote_no": "E23",
@@ -1923,21 +1971,21 @@
     }
   },
   {
-    "execution_id": "372",
+    "execution_id": "496",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:16.622Z",
-    "node_ms": 83,
+    "started": "2026-12-07T13:33:12.658Z",
+    "node_ms": 132,
     "path": [
-      "POST /quote-extract (1 ms)",
-      "Input (4 ms)",
-      "Price book (16 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (17 ms)",
-      "Read the answer (14 ms)",
-      "AI call row (7 ms)",
-      "Log the call (12 ms)",
-      "Reading (5 ms)"
+      "POST /quote-extract (0 ms)",
+      "Input (13 ms)",
+      "Price book (20 ms)",
+      "Claude request (10 ms)",
+      "Ask Claude (16 ms)",
+      "Read the answer (9 ms)",
+      "AI call row (11 ms)",
+      "Log the call (44 ms)",
+      "Reading (9 ms)"
     ],
     "outcome": {
       "quote_no": "E24",
@@ -1954,21 +2002,21 @@
     }
   },
   {
-    "execution_id": "373",
+    "execution_id": "497",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:16.740Z",
-    "node_ms": 54,
+    "started": "2026-12-07T13:33:12.855Z",
+    "node_ms": 108,
     "path": [
       "POST /quote-extract (1 ms)",
-      "Input (7 ms)",
-      "Price book (8 ms)",
-      "Claude request (6 ms)",
-      "Ask Claude (10 ms)",
-      "Read the answer (5 ms)",
-      "AI call row (4 ms)",
-      "Log the call (9 ms)",
-      "Reading (4 ms)"
+      "Input (6 ms)",
+      "Price book (12 ms)",
+      "Claude request (7 ms)",
+      "Ask Claude (18 ms)",
+      "Read the answer (8 ms)",
+      "AI call row (11 ms)",
+      "Log the call (37 ms)",
+      "Reading (8 ms)"
     ],
     "outcome": {
       "quote_no": "E25",
@@ -1985,21 +2033,21 @@
     }
   },
   {
-    "execution_id": "374",
+    "execution_id": "498",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:16.830Z",
-    "node_ms": 74,
+    "started": "2026-12-07T13:33:13.068Z",
+    "node_ms": 93,
     "path": [
-      "POST /quote-extract (0 ms)",
-      "Input (5 ms)",
-      "Price book (19 ms)",
-      "Claude request (7 ms)",
-      "Ask Claude (21 ms)",
+      "POST /quote-extract (1 ms)",
+      "Input (14 ms)",
+      "Price book (18 ms)",
+      "Claude request (14 ms)",
+      "Ask Claude (18 ms)",
       "Read the answer (5 ms)",
-      "AI call row (5 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "AI call row (4 ms)",
+      "Log the call (14 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E26",
@@ -2018,21 +2066,21 @@
     }
   },
   {
-    "execution_id": "375",
+    "execution_id": "499",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:16.932Z",
-    "node_ms": 50,
+    "started": "2026-12-07T13:33:13.223Z",
+    "node_ms": 99,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (4 ms)",
-      "Price book (8 ms)",
-      "Claude request (6 ms)",
-      "Ask Claude (11 ms)",
-      "Read the answer (5 ms)",
+      "Input (7 ms)",
+      "Price book (12 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (29 ms)",
+      "Read the answer (12 ms)",
       "AI call row (4 ms)",
-      "Log the call (8 ms)",
-      "Reading (4 ms)"
+      "Log the call (13 ms)",
+      "Reading (11 ms)"
     ],
     "outcome": {
       "quote_no": "E27",
@@ -2053,21 +2101,21 @@
     }
   },
   {
-    "execution_id": "376",
+    "execution_id": "500",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:17.023Z",
-    "node_ms": 108,
+    "started": "2026-12-07T13:33:13.420Z",
+    "node_ms": 79,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (10 ms)",
-      "Price book (10 ms)",
-      "Claude request (9 ms)",
-      "Ask Claude (21 ms)",
-      "Read the answer (18 ms)",
-      "AI call row (15 ms)",
-      "Log the call (14 ms)",
-      "Reading (11 ms)"
+      "Input (8 ms)",
+      "Price book (9 ms)",
+      "Claude request (8 ms)",
+      "Ask Claude (18 ms)",
+      "Read the answer (6 ms)",
+      "AI call row (6 ms)",
+      "Log the call (19 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E28",
@@ -2090,21 +2138,21 @@
     }
   },
   {
-    "execution_id": "377",
+    "execution_id": "501",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:17.184Z",
-    "node_ms": 136,
+    "started": "2026-12-07T13:33:13.568Z",
+    "node_ms": 118,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (17 ms)",
-      "Price book (12 ms)",
+      "Input (12 ms)",
+      "Price book (25 ms)",
       "Claude request (11 ms)",
-      "Ask Claude (14 ms)",
-      "Read the answer (16 ms)",
-      "AI call row (15 ms)",
-      "Log the call (44 ms)",
-      "Reading (7 ms)"
+      "Ask Claude (23 ms)",
+      "Read the answer (7 ms)",
+      "AI call row (4 ms)",
+      "Log the call (28 ms)",
+      "Reading (8 ms)"
     ],
     "outcome": {
       "quote_no": "E29",
@@ -2123,21 +2171,21 @@
     }
   },
   {
-    "execution_id": "378",
+    "execution_id": "502",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:17.365Z",
-    "node_ms": 148,
+    "started": "2026-12-07T13:33:13.745Z",
+    "node_ms": 164,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (13 ms)",
-      "Price book (10 ms)",
+      "Input (9 ms)",
+      "Price book (40 ms)",
       "Claude request (11 ms)",
-      "Ask Claude (21 ms)",
-      "Read the answer (9 ms)",
-      "AI call row (17 ms)",
-      "Log the call (51 ms)",
-      "Reading (16 ms)"
+      "Ask Claude (22 ms)",
+      "Read the answer (14 ms)",
+      "AI call row (14 ms)",
+      "Log the call (43 ms)",
+      "Reading (11 ms)"
     ],
     "outcome": {
       "quote_no": "E30",
@@ -2156,21 +2204,21 @@
     }
   },
   {
-    "execution_id": "379",
+    "execution_id": "503",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:17.604Z",
-    "node_ms": 2397,
+    "started": "2026-12-07T13:33:14.012Z",
+    "node_ms": 72,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (13 ms)",
+      "Input (5 ms)",
       "Price book (13 ms)",
-      "Claude request (15 ms)",
-      "Ask Claude (2263 ms)",
-      "Read the answer (36 ms)",
-      "AI call row (10 ms)",
-      "Log the call (38 ms)",
-      "Reading (9 ms)"
+      "Claude request (11 ms)",
+      "Ask Claude (11 ms)",
+      "Read the answer (7 ms)",
+      "AI call row (5 ms)",
+      "Log the call (15 ms)",
+      "Reading (5 ms)"
     ],
     "outcome": {
       "quote_no": "E31",
@@ -2192,20 +2240,20 @@
     }
   },
   {
-    "execution_id": "380",
+    "execution_id": "504",
     "workflow": "Read an enquiry",
     "status": "success",
-    "started": "2026-12-07T13:14:20.141Z",
-    "node_ms": 1451,
+    "started": "2026-12-07T13:33:14.158Z",
+    "node_ms": 137,
     "path": [
       "POST /quote-extract (0 ms)",
-      "Input (7 ms)",
-      "Price book (18 ms)",
-      "Claude request (22 ms)",
-      "Ask Claude (1320 ms)",
-      "Read the answer (9 ms)",
-      "AI call row (11 ms)",
-      "Log the call (55 ms)",
+      "Input (4 ms)",
+      "Price book (25 ms)",
+      "Claude request (11 ms)",
+      "Ask Claude (22 ms)",
+      "Read the answer (10 ms)",
+      "AI call row (12 ms)",
+      "Log the call (44 ms)",
       "Reading (9 ms)"
     ],
     "outcome": {

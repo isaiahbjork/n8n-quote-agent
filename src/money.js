@@ -1,5 +1,5 @@
-// Money as integers. Amounts are cents, quantities are thousandths, rates and
-// percentages are basis points. Nothing here touches a float.
+// Money as integers: amounts are whole cents, rates are basis points.
+// Nothing here touches a float.
 //
 // This file is inlined into n8n Code nodes by scripts/build-workflows.mjs and
 // imported by the unit tests, so it must stay dependency-free.
@@ -47,7 +47,7 @@ export function divRound(numerator, denominator) {
   return Number(negative ? -q : q);
 }
 
-const SYMBOL = { USD: '$', GBP: '£', EUR: '€' };
+const SYMBOL = { USD: '$' };
 
 /**
  * 125050, "USD" -> "$1,250.50". Grouping and symbol only; the same format on

@@ -1,5 +1,5 @@
-// What changed between two versions of a quote, line by line, for the
-// approval email and the customer's revised PDF.
+// The owner's edits from the review form, and what changed between two
+// versions of a quote (shown to the owner, not the customer).
 
 /**
  * @param {{ lines: any[], total_cents: number }} before

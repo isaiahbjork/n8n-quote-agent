@@ -1,8 +1,12 @@
-// HTML for the quote PDF and the emails. Ridgeline's own brand: cobalt,
-// signal yellow, Big Shoulders Display and IBM Plex.
+// HTML for the quote PDF and the emails, in the business's own brand (cobalt,
+// signal yellow, Big Shoulders Display and IBM Plex for the sample). Names and
+// contact details come from CONFIG.business.
 
 import { formatMoney } from './money.js';
 import { formatDate } from './dates.js';
+import { CONFIG } from './config.js';
+
+const BIZ = CONFIG.business;
 
 const esc = (s) =>
   String(s ?? '')
@@ -72,7 +76,7 @@ tr.fee td { color: ${STEEL}; }
 .accept { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: ${COBALT}; color: #fff; font-size: 9.6pt; margin-bottom: 0.18in; }
 .accept b { font-family: 'Shoulders', sans-serif; font-size: 14pt; letter-spacing: 0.04em; text-transform: uppercase; }
 </style></head><body><div class="page"><div class="band"></div>
-<div class="top"><div><div class="brand">Ridgeline<small>Plumbing &amp; Drain</small></div><div class="biz">${biz.address.map(esc).join(' &middot; ')} &middot; ${esc(biz.phone)}</div></div>
+<div class="top"><div><div class="brand">${esc(biz.mark[0])}<small>${esc(biz.mark[1])}</small></div><div class="biz">${biz.address.map(esc).join(' &middot; ')} &middot; ${esc(biz.phone)}</div></div>
 <div class="doc"><div class="k">Quote</div><div class="no">${esc(q.quote_no)}</div></div></div>
 <div class="meta"><div><div class="lab">For</div><strong>${esc(q.customer)}</strong><br>${esc(q.address || '')}</div><div><div class="lab">Issued</div>${formatDate(q.issued)}</div><div><div class="lab">Good until</div>${formatDate(q.valid_until)}</div><div style="text-align:right"><div class="lab">Total</div><div class="big">${usd(p.total_cents)}</div></div></div>
 ${q.note ? `<div class="job">${esc(q.note)}</div>` : ''}
@@ -84,7 +88,7 @@ Flat prices from our price book: the price is the price, whatever the job takes.
 }
 
 const wrap = (inner) =>
-  `<div style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.55;color:${INK};max-width:560px">${inner}<p style="margin-top:26px;color:${STEEL};font-size:12px">Ridgeline Plumbing &amp; Drain &middot; (614) 555-0142</p></div>`;
+  `<div style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.55;color:${INK};max-width:560px">${inner}<p style="margin-top:26px;color:${STEEL};font-size:12px">${esc(BIZ.name)} &middot; ${esc(BIZ.phone)}</p></div>`;
 const button = (href, label, primary) =>
   `<a href="${esc(href)}" style="display:inline-block;padding:11px 18px;margin:4px 8px 4px 0;border-radius:6px;text-decoration:none;font-weight:600;${primary ? `background:${COBALT};color:#fff` : `border:1px solid ${LINE};color:${INK}`}">${label}</a>`;
 
@@ -92,9 +96,9 @@ const button = (href, label, primary) =>
 export function quoteEmail(q, links) {
   const first = String(q.customer).split(' ')[0];
   return {
-    subject: `Your quote from Ridgeline: ${usd(q.priced.total_cents)}`,
+    subject: `Your quote from ${BIZ.short}: ${usd(q.priced.total_cents)}`,
     html: wrap(
-      `<p>Hi ${esc(first)},</p>${q.note ? `<p>${esc(q.note)}</p>` : ''}<p>Your quote ${esc(q.quote_no)} comes to <strong>${usd(q.priced.total_cents)}</strong>, a flat price, good until ${formatDate(q.valid_until)}.${q.priced.deposit_cents ? ` A deposit of ${usd(q.priced.deposit_cents)} books the work.` : ''} The PDF lists every line.</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}${button(links.decline, 'No thanks')}</p><p style="color:${STEEL};font-size:13px">Or reply to this email.</p>`,
+      `<p>Hi ${esc(first)},</p>${q.note ? `<p>${esc(q.note)}</p>` : ''}<p>Your quote ${esc(q.quote_no)} comes to <strong>${usd(q.priced.total_cents)}</strong>, a flat price, good until ${formatDate(q.valid_until)}.${q.priced.deposit_cents ? ` A deposit of ${usd(q.priced.deposit_cents)} books the work.` : ''} The PDF lists every line.</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}${button(links.decline, 'No thanks')}</p><p style="color:${STEEL};font-size:13px">Questions? Call us on ${esc(BIZ.phone)}.</p>`,
     ),
   };
 }
@@ -104,7 +108,7 @@ export function followUpEmail(q, n, links) {
   const first = String(q.customer).split(' ')[0];
   const lead = n === 1 ? `Just checking you got the quote we sent on ${formatDate(q.sent_on)} (${usd(Number(q.total_cents))}).` : `Your quote ${esc(q.quote_no)} (${usd(Number(q.total_cents))}) is still open. If the timing or the price does not work, tell us and we will see what we can do.`;
   return {
-    subject: n === 1 ? `Your Ridgeline quote ${q.quote_no}` : `Still need that plumbing work? Quote ${q.quote_no}`,
+    subject: n === 1 ? `Your ${BIZ.short} quote ${q.quote_no}` : `Still need that work done? Quote ${q.quote_no}`,
     html: wrap(`<p>Hi ${esc(first)},</p><p>${lead}</p><p>${button(links.accept, 'Accept the quote', true)}${button(links.question, 'Ask for a change')}${button(links.decline, 'No thanks')}</p>`),
   };
 }
@@ -112,7 +116,7 @@ export function followUpEmail(q, n, links) {
 /** The one clarifying question, as the body of n8n's "reply here" email. One line of HTML. */
 export function clarifyHtml(customer, question) {
   const first = String(customer || '').split(' ')[0] || 'there';
-  return `<div style="text-align:left;font-size:14px;line-height:1.5;color:${INK}"><p style="margin:0 0 10px">Hi ${esc(first)}, thanks for getting in touch. One question before we can price it:</p><p style="margin:0 0 10px;font-weight:600">${esc(question)}</p><p style="margin:0;color:${STEEL};font-size:12px">Answer with the button below; it takes a few seconds. Ridgeline Plumbing &amp; Drain</p></div>`;
+  return `<div style="text-align:left;font-size:14px;line-height:1.5;color:${INK}"><p style="margin:0 0 10px">Hi ${esc(first)}, thanks for getting in touch. One question before we can price it:</p><p style="margin:0 0 10px;font-weight:600">${esc(question)}</p><p style="margin:0;color:${STEEL};font-size:12px">Answer with the button below; it takes a few seconds. ${esc(BIZ.name)}</p></div>`;
 }
 
 /**
@@ -139,6 +143,7 @@ export function ownerReviewHtml(q) {
     changes,
     `<table style="border-collapse:collapse;width:100%;margin-top:6px">${rows}<tr><td style="${td}">Sales tax on parts</td><td style="${tdR}">${usd(p.tax_cents)}</td></tr><tr><td style="${td}"><strong>Total</strong></td><td style="${tdR}"><strong>${usd(p.total_cents)}</strong></td></tr></table>`,
     warn('The enquiry asked for this; we did not act on it:', f.instructions_to_ignore ?? []),
+    warn('Could not read these changes of yours:', f.revision_notes ?? []),
     warn('Not priced, needs you:', [...(p.needs_person ?? []).map((n) => n.reason), ...(f.unmatched ?? []).map((u) => `${u.request} (${u.reason})`)]),
     warn('Still unclear after the customer answered:', (f.missing ?? []).map((m) => m.question)),
     p.lines.length ? '' : warn('Nothing on this quote is priced.', ['Decline it and call the customer; "Send" will not send an empty quote.']),
@@ -151,5 +156,11 @@ export function ownerReviewHtml(q) {
 export function responsePage(title, text, form = null) {
   const fields = form ? Object.entries(form.fields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('') : '';
   const button = form ? `<form method="POST" action="${esc(form.action)}" style="margin-top:18px">${fields}<button type="submit" style="font:600 15px -apple-system,Helvetica,Arial,sans-serif;padding:12px 20px;border:0;border-radius:6px;background:${COBALT};color:#fff;cursor:pointer">${esc(form.label)}</button></form>` : '';
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:${PAPER};color:${INK};display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0"><div style="max-width:460px;padding:32px;background:#fff;border-top:6px solid ${COBALT}"><div style="font-weight:800;letter-spacing:.04em;color:${COBALT}">RIDGELINE PLUMBING &amp; DRAIN</div><h1 style="font-size:24px;margin:12px 0">${esc(title)}</h1><p style="line-height:1.5">${esc(text)}</p>${button}<p style="color:${STEEL}">(614) 555-0142</p></div></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head><body style="font-family:-apple-system,Helvetica,Arial,sans-serif;background:${PAPER};color:${INK};display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0"><div style="max-width:460px;padding:32px;background:#fff;border-top:6px solid ${COBALT}"><div style="font-weight:800;letter-spacing:.04em;color:${COBALT}">${esc(BIZ.name.toUpperCase())}</div><h1 style="font-size:24px;margin:12px 0">${esc(title)}</h1><p style="line-height:1.5">${esc(text)}</p>${button}<p style="color:${STEEL}">${esc(BIZ.phone)}</p></div></body></html>`;
+}
+
+/** When the owner declines with a note, the customer gets the note. */
+export function declineEmail(customer, note) {
+  const first = String(customer || '').split(' ')[0] || 'there';
+  return { subject: `About your enquiry to ${BIZ.short}`, html: wrap(`<p>Hi ${esc(first)},</p><p>${esc(note)}</p>`) };
 }

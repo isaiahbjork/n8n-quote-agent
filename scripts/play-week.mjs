@@ -97,7 +97,7 @@ async function enquire(day, e) {
   }
   if (e.owner.at(-1).decision === 'Send this quote') {
     const sent = await nextMail((m) => to(m) === e.customer.email && m.Subject.startsWith('Your quote from Ridgeline'), `${ack.quote_no}: customer quote email`);
-    acceptLinks.set(ack.quote_no, sent.html.match(/href="([^"]*a=accept[^"]*)"/)[1].replace(/&amp;/g, '&'));
+    for (const a of ['accept', 'question', 'decline']) acceptLinks.set(`${ack.quote_no}|${a}`, sent.html.match(new RegExp(`href="([^"]*a=${a}[^"]*)"`))[1].replace(/&amp;/g, '&'));
     q.steps.push({ step: 'quote emailed', subject: sent.Subject, attachments: sent.Attachments });
     say(day, `  sent: ${sent.Subject}`);
   }
@@ -109,14 +109,17 @@ for (let day = from; day <= last; day = addDays(day, 1)) {
   for (const e of week.enquiries.filter((x) => x.on === day)) await enquire(day, e);
   for (const e of week.enquiries.filter((x) => x.customer_response?.on === day)) {
     const q = quotes.find((x) => x.customer === e.customer.name);
+    const { action } = e.customer_response;
+    const url = `${acceptLinks.get(`${q.quote_no}|${action}`)}&as_of=${day}`;
     // The link opens a confirmation page; the customer presses its button (a POST).
-    const confirm = await (await fetch(`${acceptLinks.get(q.quote_no)}&as_of=${day}`, { headers: { 'user-agent': BROWSER, ...RUN } })).text();
+    const confirm = await (await fetch(url, { headers: { 'user-agent': BROWSER, ...RUN } })).text();
+    await waitIdle(ids.response);
     const fields = Object.fromEntries([...confirm.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map((m) => [m[1], m[2].replace(/&amp;/g, '&')]));
-    const r = await fetch(`${acceptLinks.get(q.quote_no)}&as_of=${day}`, { method: 'POST', headers: { 'user-agent': BROWSER, 'content-type': 'application/x-www-form-urlencoded', ...RUN }, body: new URLSearchParams(fields) });
+    const r = await fetch(url, { method: 'POST', headers: { 'user-agent': BROWSER, 'content-type': 'application/x-www-form-urlencoded', ...RUN }, body: new URLSearchParams(fields) });
     const page = await r.text();
     q.steps.push({ step: 'confirmation page', page: confirm.match(/<h1[^>]*>([^<]+)</)?.[1] });
-    q.steps.push({ step: `customer clicked accept on ${day}`, page: page.match(/<h1[^>]*>([^<]+)</)?.[1] });
-    say(day, `  ${q.customer} accepted ${q.quote_no}: ${r.status} "${page.match(/<h1[^>]*>([^<]+)</)?.[1]}"`);
+    q.steps.push({ step: `customer clicked ${action} on ${day}`, page: page.match(/<h1[^>]*>([^<]+)</)?.[1] });
+    say(day, `  ${q.customer} ${action} ${q.quote_no}: ${r.status} "${page.match(/<h1[^>]*>([^<]+)</)?.[1]}"`);
     await waitIdle(ids.response);
   }
   const f = await fetch(`${N8N}/webhook/follow-ups`, { method: 'POST', headers: { 'content-type': 'application/json', ...RUN }, body: JSON.stringify({ as_of: day }) });
@@ -124,7 +127,7 @@ for (let day = from; day <= last; day = addDays(day, 1)) {
 }
 
 // A forged acceptance (wrong signature) is refused.
-const any = [...acceptLinks.entries()][0];
+const any = [...acceptLinks.entries()].find(([k]) => k.endsWith('|accept'));
 const forged = await fetch(any[1].replace(/t=[0-9a-f]+/, 't=' + '0'.repeat(32)), { headers: { 'user-agent': BROWSER } });
 const forgedTitle = (await forged.text()).match(/<h1[^>]*>([^<]+)</)?.[1];
 console.log(`played ${daysBetween(from, last) + 1} days in ${Math.round((Date.now() - t0) / 1000)} s`);
@@ -143,6 +146,7 @@ let fromBook = 0;
 for (const r of rows) {
   const p = JSON.parse(r.priced_json);
   for (const l of p.lines) {
+    if (l.item_id.startsWith('OWNER-')) continue; // the owner's own lines and discounts are theirs, not the book's
     lines++;
     const base = toCents(book.get(l.item_id).price);
     const unit = p.after_hours && l.category === 'service' ? Math.round((base * (10000 + CONFIG.afterHoursUpliftBp)) / 10000) : base;
@@ -172,6 +176,7 @@ const report = {
       flags: JSON.parse(latest.flags || '{}'),
       after_hours: reading.after_hours,
       status: latest.status,
+      adjustments: JSON.parse(latest.adjustments || '{}'),
     };
   }),
   prices_from_book: { lines, from_book: fromBook },
@@ -191,13 +196,15 @@ const report = {
     quotes_sent: messages.filter((m) => m.Subject.startsWith('Your quote from Ridgeline')).length,
     follow_ups: messages.filter((m) => /^(Your Ridgeline quote|Still need that plumbing work)/.test(m.Subject)).length,
     accepted_notices: messages.filter((m) => m.Subject.startsWith('Accepted:')).length,
+    question_notices: messages.filter((m) => m.Subject.startsWith('Question about')).length,
+    decline_notes_to_customers: messages.filter((m) => m.Subject.startsWith('About your enquiry')).length,
     failure_alerts: messages.filter((m) => m.Subject.startsWith('Quote automation failed')).length,
   },
 };
 fs.mkdirSync(path.join(root, 'executions'), { recursive: true });
 fs.writeFileSync(path.join(root, 'executions', 'week.json'), JSON.stringify(report, null, 2) + '\n');
 
-const ok = fromBook === lines && !report.follow_ups.missing.length && !report.follow_ups.extra.length && forgedTitle === 'This link is not valid' && report.mail.failure_alerts === 0 && report.quotes.filter((q) => q.status === 'accepted').length === week.enquiries.filter((e) => e.customer_response?.action === 'accept').length;
+const ok = fromBook === lines && !report.follow_ups.missing.length && !report.follow_ups.extra.length && forgedTitle === 'This link is not valid' && report.mail.failure_alerts === 0 && report.quotes.filter((q) => q.status === 'accepted').length === week.enquiries.filter((e) => e.customer_response?.action === 'accept').length && report.quotes.filter((q) => q.status === 'question').length === week.enquiries.filter((e) => e.customer_response?.action === 'question').length;
 console.log(
   [
     ...report.quotes.map((q) => `${q.quote_no} ${q.customer.padEnd(16)} ${q.status.padEnd(18)} ${q.versions.map((v) => `v${v.version} $${(v.total_cents / 100).toFixed(2)}`).join(' -> ')}`),

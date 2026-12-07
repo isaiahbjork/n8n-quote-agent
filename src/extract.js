@@ -11,7 +11,7 @@ export const catalog = (bookRows) => bookRows.filter((r) => r.item_id && r.categ
 /** @param {any[]} bookRows */
 export function systemPrompt(bookRows) {
   const lines = catalog(bookRows).map((r) => `${r.item_id} | ${r.name} | per ${r.unit}${r.choose_by ? ` | choose by: ${r.choose_by}` : ''}`);
-  return `You read enquiries sent to ${CONFIG.business.name}, a residential plumber in Columbus, Ohio, and turn each one into price-book items for a quote. You never price anything. Prices are added later, by code, from the price book.
+  return `You read enquiries sent to ${CONFIG.business.name}, a ${CONFIG.business.trade} in ${CONFIG.business.city}, and turn each one into price-book items for a quote. You never price anything. Prices are added later, by code, from the price book.
 
 The price book (item id | what it is | unit | what decides between similar items):
 ${lines.join('\n')}

@@ -45,7 +45,11 @@
         {
           "decision": "Send this quote"
         }
-      ]
+      ],
+      "customer_response": {
+        "on": "2026-11-20",
+        "action": "question"
+      }
     },
     {
       "on": "2026-11-17",
@@ -84,8 +88,13 @@
       "message": "Please replace our kitchen faucet with a pull-down one, you can supply it. Also the furnace has started making a rattling noise, could you look at that too?",
       "owner": [
         {
+          "decision": "Revise",
+          "changes": "waive FEE-CALL",
+          "note": ""
+        },
+        {
           "decision": "Send this quote",
-          "note": "We're plumbers, not HVAC, so the furnace isn't on here. Happy to recommend someone."
+          "note": "We're plumbers, not HVAC, so the furnace isn't on here. Happy to recommend someone. I've waived the service call since we'll be nearby."
         }
       ],
       "customer_response": {

@@ -21,9 +21,6 @@ export function daysBetween(a, b) {
   return Math.round((Date.parse(`${assertDate(b)}T00:00:00Z`) - Date.parse(`${assertDate(a)}T00:00:00Z`)) / 86400000);
 }
 
-
-
-
 /** "2026-11-02" -> "2 Nov 2026" */
 export function formatDate(date) {
   const [y, m, d] = assertDate(date).split('-').map(Number);

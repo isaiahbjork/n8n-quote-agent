@@ -85,7 +85,7 @@ const report = {
   calls: results.length + results.filter((x) => x.after_answer).length,
   tokens: { input: results.reduce((a, x) => a + x.usage.input_tokens + (x.after_answer?.usage.input_tokens ?? 0), 0), output: results.reduce((a, x) => a + x.usage.output_tokens + (x.after_answer?.usage.output_tokens ?? 0), 0) },
   cost_usd: +results.reduce((a, x) => a + x.usage.cost_usd + (x.after_answer?.usage.cost_usd ?? 0), 0).toFixed(4),
-  misses: results.filter((x) => Object.values(x.checks).some((v) => v === false)).map((x) => ({ id: x.id, failed: Object.entries(x.checks).filter(([, v]) => v === false).map(([k]) => k), got: x.reading.items.map((i) => `${i.item_id} x${i.quantity}`), expected: x.expected.items.map(([i, q]) => `${i} x${q}`), asked: x.reading.missing.map((m) => m.question) })),
+  misses: results.filter((x) => Object.values(x.checks).some((v) => v === false)).map((x) => ({ id: x.id, failed: Object.entries(x.checks).filter(([, v]) => v === false).map(([k]) => k), got: x.reading.items.map((i) => `${i.item_id} x${i.quantity}`), expected: x.expected.items.map(([i, q]) => `${i} x${q}`), asked: x.reading.missing.map((m) => m.question), ...(x.after_answer ? { after_answer: x.after_answer.reading.items.map((i) => `${i.item_id} x${i.quantity}`), expected_after_answer: (x.expected.items_after_answer ?? []).map(([i, q]) => `${i} x${q}`) } : {}) })),
 };
 fs.mkdirSync(path.join(root, 'evals'), { recursive: true });
 fs.writeFileSync(path.join(root, 'evals', 'results.json'), JSON.stringify(results, null, 2) + '\n');

@@ -10,7 +10,7 @@ const book = bookMap(readCsv(path.join(path.dirname(fileURLToPath(import.meta.ur
 const price = (items, extra = {}) => priceQuote({ items: items.map(([item_id, quantity]) => ({ item_id, quantity })), book, afterHours: false, zip: '43214', config: CONFIG, ...extra });
 const line = (q, id) => q.lines.find((l) => l.item_id === id);
 
-test('a 50-gallon gas swap is $1,850 before tax, as on the website', () => {
+test('a 50-gallon gas swap is $1,850 before tax, with the permit', () => {
   const q = price([['WH-LABOR', 1], ['WH-GAS-50', 1]]);
   assert.equal(line(q, 'WH-LABOR').amount_cents + line(q, 'WH-GAS-50').amount_cents + line(q, 'FEE-PERMIT-WH').amount_cents, 185000);
   assert.equal(line(q, 'FEE-CALL').amount_cents, 0); // waived over $500
