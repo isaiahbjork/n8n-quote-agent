@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests, the recording's checks, and the workflow exports
+        run: npm test
+      - name: Workflow exports are generated from src/
+        run: node scripts/build-workflows.mjs --check
+
+  replay:
+    # The recorded week and all 30 evals through a real n8n 3.4.4 in Docker, with
+    # Claude's answers replayed from recordings/ (no API key). A changed prompt
+    # misses the recording and fails here, until it is recorded again.
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Chromium for the PDF service
+        run: npx playwright-core install --with-deps chromium
+      - run: TAPE_MODE=replay ./scripts/up.sh
+      - run: npm run week
+      - name: The evals replay to the same scores
+        run: git diff --exit-code -- evals/report.json
+      - if: failure()
+        run: docker logs quote-agent-n8n | tail -100; cat out/pdf.log out/tape.log
