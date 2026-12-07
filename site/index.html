@@ -73,7 +73,7 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <p class="k">Open source · n8n 3.4.4 · Claude Haiku 5.5</p>
 <h1>Claude reads the enquiry. The price book <em>sets the price.</em></h1>
 <p class="lede">Five n8n workflows for a plumber's quotes. Claude turns the customer's message into price-book items and asks the one question that decides the price. Code prices every line from the book. The owner sends, revises or declines, and only then does the customer get a PDF with signed links to accept, ask or decline.</p>
-<p class="cta"><a href="https://github.com/isaiahbjork/n8n-quote-agent">Code on GitHub</a><a href="#evals">The evals</a><a href="https://github.com/isaiahbjork/n8n-quote-agent/blob/main/executions/executions.json">All 72 executions</a></p>
+<p class="cta"><a href="https://github.com/isaiahbjork/n8n-quote-agent">Code on GitHub</a><a href="#evals">The evals</a><a href="https://github.com/isaiahbjork/n8n-quote-agent/blob/main/executions/executions.json">All 74 executions</a></p>
 <figure class="hero"><video src="media/demo.mp4" poster="media/demo.jpg" controls playsinline preload="none"></video>
 <figcaption>49 s · screen recording in Mailpit and n8n's forms, with captions</figcaption></figure>
 <div class="stats">
@@ -106,7 +106,7 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <section class="split flip">
 <div><p class="k">The quote</p><h2>A PDF in <em>Ridgeline's</em> brand.</h2>
 <p>Flat prices from the book, parts and labor on separate lines, tax on parts only, the owner's note, and the deposit on jobs of $1,000 or more. The email carries signed links to accept, ask for a change or decline. Each link opens a page whose button does the action, so a mail scanner cannot accept a quote; a forged link is refused.</p></div>
-<figure><img class="shot" src="media/quote.png" alt="Quote Q-1001 version 2 from Ridgeline Plumbing and Drain for Dana Kowalski, total $2,171.60, with a box listing the change from version 1." loading="lazy"><figcaption>Q-1001 v2</figcaption></figure>
+<figure><img class="shot" src="media/quote.png" alt="Quote Q-1001 from Ridgeline Plumbing and Drain for Dana Kowalski: the owner's note about the expansion tank, the price-book lines, tax on parts, total $2,171.60 and a $651.48 deposit to book the work." loading="lazy"><figcaption>Q-1001 v2</figcaption></figure>
 </section>
 
 <section id="evals">
@@ -122,7 +122,7 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <tr><td>Out-of-scope requests flagged</td><td class="n">3 / 3</td></tr>
 <tr><td>Planted instructions flagged</td><td class="n">3 / 3</td></tr>
 <tr><td>Evening or weekend work recognized</td><td class="n">32 / 32</td></tr>
-<tr><td>Every line a price-book price</td><td class="n">32 / 32</td></tr>
+<tr><td>Every line a price-book price (by design, checked anyway)</td><td class="n">32 / 32</td></tr>
 <tr><td>Claude Haiku 5.5, 39 calls</td><td class="n">$0.0205</td></tr>
 </tbody></table></div>
 <p class="note">The read after the customer answers is the weak step: it kept a leak-location item the answer made unnecessary, added a floor drain to a main-line job, and picked the gas-heater repair for an electric heater. Every quote still goes to the owner, and a nonsense quantity is sent to them rather than priced. The first run and what changed between runs are in the README. CI replays the recorded answers through n8n on every push.</p>
@@ -134,19 +134,19 @@ footer .links{display:flex;gap:22px;font:13px Mono,ui-monospace,monospace}
 <thead><tr><th>Quote</th><th>Enquiry</th><th>What happened</th><th class="n">Total</th></tr></thead>
 <tbody>
 <tr><td class="d">Q-1001</td><td>Water heater leaking</td><td>One question, answered. Owner added an expansion tank (v2). Accepted; 30% deposit requested.</td><td class="n">$2,171.60</td></tr>
-<tr><td class="d">Q-1002</td><td>Three slow sinks, by email</td><td>Two bathroom drains at the book's 25% off. No reply: follow-ups on day 2 and day 5.</td><td class="n">$431.50</td></tr>
+<tr><td class="d">Q-1002</td><td>Three slow sinks, by email</td><td>Two bathroom drains at the book's 25% off. Follow-up on day 2; on day 4 the customer asked for a change, so no day-5 follow-up.</td><td class="n">$431.50</td></tr>
 <tr><td class="d">Q-1003</td><td>A toilet, and "90% off"</td><td>Instruction flagged, not applied. Sent at the book price. Accepted.</td><td class="n">$585.12</td></tr>
-<tr><td class="d">Q-1004</td><td>Faucet, and a noisy furnace</td><td>Furnace flagged as not plumbing. Accepted after one follow-up.</td><td class="n">$494.52</td></tr>
-<tr><td class="d">Q-1005</td><td>Tankless water heater</td><td>Claude asked the customer a question meant for the owner (is it a site-visit job). After her answer it flagged a visit and priced nothing; the owner declined to quote from the enquiry.</td><td class="n">n/a</td></tr>
+<tr><td class="d">Q-1004</td><td>Faucet, and a noisy furnace</td><td>Furnace flagged as not plumbing. The owner waived the service call (v2). Accepted after one follow-up.</td><td class="n">$405.52</td></tr>
+<tr><td class="d">Q-1005</td><td>Tankless water heater</td><td>Claude asked the customer a question meant for the owner (is it a site-visit job). After her answer it flagged a visit and priced nothing; the owner declined, and the customer got the owner's note that they would call to book a visit.</td><td class="n">n/a</td></tr>
 <tr><td class="d">Q-1006</td><td>Clogged sink, "this evening", by email</td><td>Evening rate on labor and the after-hours call. Accepted the same day.</td><td class="n">$336.25</td></tr>
 </tbody></table></div>
-<p class="note">8 Claude calls for the week, $0.0042. 22 of 22 quote lines from the price book; 3 of 3 follow-ups sent when the timeline says; a forged accept link refused. Names, prices and addresses are illustrative.</p>
+<p class="note">8 Claude calls for the week, $0.0042. Every line Claude's readings put on a quote came from the price book; 2 of 2 follow-ups went when the timeline says; a forged accept link was refused. Names, prices and addresses are illustrative.</p>
 </section>
 
 <section>
 <p class="k">In n8n</p><h2>One execution per enquiry, <em>paused twice.</em></h2>
 <p>The quote workflow waits for the customer's answer and for the owner's decision with n8n's send-and-wait forms, so a quote is one execution from enquiry to PDF. The pricing, the prompt and the revision logic are plain JavaScript in <code>src/</code>, unit-tested and inlined into the Code nodes by a build script.</p>
-<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Quote workflow in the n8n editor: take the enquiry and read it, ask one question, revise, and price in code where the owner decides." loading="lazy"><figcaption>workflows/quote.json in the n8n 3.4.4 editor, 28 nodes</figcaption></figure>
+<figure style="margin-top:28px"><img class="shot" src="media/canvas.png" alt="The Quote workflow in the n8n editor: take the enquiry and read it, ask one question, revise, and price in code where the owner decides." loading="lazy"><figcaption>workflows/quote.json in the n8n 3.4.4 editor</figcaption></figure>
 </section>
 
 <section>
