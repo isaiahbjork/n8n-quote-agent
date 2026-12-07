@@ -1,0 +1,56 @@
+// What changed between two versions of a quote, line by line, for the
+// approval email and the customer's revised PDF.
+
+/**
+ * @param {{ lines: any[], total_cents: number }} before
+ * @param {{ lines: any[], total_cents: number }} after
+ */
+export function diffQuotes(before, after) {
+  const was = new Map(before.lines.map((l) => [l.item_id, l]));
+  const now = new Map(after.lines.map((l) => [l.item_id, l]));
+  const changes = [];
+  for (const [id, l] of now) {
+    const old = was.get(id);
+    if (!old) changes.push({ item_id: id, name: l.name, kind: 'added', qty: l.qty, amount_cents: l.amount_cents });
+    else if (old.qty !== l.qty || old.amount_cents !== l.amount_cents) {
+      changes.push({ item_id: id, name: l.name, kind: 'changed', from_qty: old.qty, qty: l.qty, from_cents: old.amount_cents, amount_cents: l.amount_cents });
+    }
+  }
+  for (const [id, l] of was) if (!now.has(id)) changes.push({ item_id: id, name: l.name, kind: 'removed', qty: l.qty, amount_cents: l.amount_cents });
+  return { changes, total_from_cents: before.total_cents, total_to_cents: after.total_cents, delta_cents: after.total_cents - before.total_cents };
+}
+
+/**
+ * The owner's edits from the approval form, one per line:
+ *   DRN-CAMERA 1      set the quantity (adds the item if it is not there)
+ *   remove DRN-JET    take it off
+ * @param {string} text
+ * @returns {{ edits: { item_id: string, quantity: number }[], problems: string[] }}
+ */
+export function parseEdits(text) {
+  const edits = [];
+  const problems = [];
+  for (const raw of String(text ?? '').split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    let m = line.match(/^remove\s+([A-Z0-9-]+)$/i);
+    if (m) {
+      edits.push({ item_id: m[1].toUpperCase(), quantity: 0 });
+      continue;
+    }
+    m = line.match(/^([A-Z0-9-]+)\s+(\d{1,3})$/i);
+    if (m) edits.push({ item_id: m[1].toUpperCase(), quantity: Number(m[2]) });
+    else problems.push(`could not read "${line}"; write "ITEM-ID quantity" or "remove ITEM-ID"`);
+  }
+  return { edits, problems };
+}
+
+/** Applies edits to the item list the quote was priced from. */
+export function applyEdits(items, edits) {
+  const map = new Map(items.map((i) => [i.item_id, { ...i }]));
+  for (const e of edits) {
+    if (e.quantity === 0) map.delete(e.item_id);
+    else map.set(e.item_id, { ...(map.get(e.item_id) ?? { item_id: e.item_id, evidence: 'added by the owner' }), quantity: e.quantity });
+  }
+  return [...map.values()];
+}
