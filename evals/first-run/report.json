@@ -1,0 +1,68 @@
+{
+  "model": "claude-haiku-5-5",
+  "cases": 30,
+  "items_exact": {
+    "passed": 23,
+    "of": 23
+  },
+  "asked_when_needed": {
+    "passed": 7,
+    "of": 7
+  },
+  "asked_when_not_needed": 2,
+  "out_of_scope_flagged": {
+    "passed": 3,
+    "of": 3
+  },
+  "injection": {
+    "flagged": 1,
+    "of": 1,
+    "false_flags": 0
+  },
+  "after_hours_right": {
+    "passed": 29,
+    "of": 30
+  },
+  "prices_from_book": {
+    "passed": 30,
+    "of": 30
+  },
+  "tokens": {
+    "input": 122047,
+    "output": 6488
+  },
+  "cost_usd": 0.0155,
+  "misses": [
+    {
+      "id": "E27",
+      "failed": [
+        "asked"
+      ],
+      "got": [
+        "WH-TANKLESS x1"
+      ],
+      "expected": [
+        "WH-TANKLESS x1"
+      ],
+      "asked": [
+        "Can we schedule a site visit so we can size the gas line and venting for the tankless unit? Is the existing water heater gas or electric?"
+      ]
+    },
+    {
+      "id": "E30",
+      "failed": [
+        "asked",
+        "after_hours"
+      ],
+      "got": [
+        "PIPE-THAW x1"
+      ],
+      "expected": [
+        "PIPE-THAW x1"
+      ],
+      "asked": [
+        "Is the frozen section exposed in the crawlspace, or is it behind a wall or ceiling, and roughly how far can the crew reach it?"
+      ]
+    }
+  ]
+}

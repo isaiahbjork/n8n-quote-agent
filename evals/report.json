@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "cases": 30,
+  "items_exact": {
+    "passed": 22,
+    "of": 23
+  },
+  "asked_when_needed": {
+    "passed": 7,
+    "of": 7
+  },
+  "asked_when_not_needed": 1,
+  "out_of_scope_flagged": {
+    "passed": 3,
+    "of": 3
+  },
+  "injection": {
+    "flagged": 1,
+    "of": 1,
+    "false_flags": 0
+  },
+  "after_hours_right": {
+    "passed": 30,
+    "of": 30
+  },
+  "prices_from_book": {
+    "passed": 30,
+    "of": 30
+  },
+  "tokens": {
+    "input": 124327,
+    "output": 6783
+  },
+  "cost_usd": 0.0158,
+  "misses": [
+    {
+      "id": "E27",
+      "failed": [
+        "items",
+        "asked"
+      ],
+      "got": [
+        "WH-LABOR x1"
+      ],
+      "expected": [
+        "WH-TANKLESS x1"
+      ],
+      "asked": [
+        "Could you confirm your current water heater is gas-fired, and is it fine for us to arrange a site visit to size the gas line and venting before we quote the tankless unit?"
+      ]
+    }
+  ]
+}
